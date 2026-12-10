@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://2027jichangtuijian.blog/sitemap.xml
+Sitemap: https://2027jichangtuijian.blog/sitemap-index.xml

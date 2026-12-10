@@ -1,0 +1,76 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const articles = (await getCollection('articles')).sort((a, b) => a.id.localeCompare(b.id));
+const categories = ['全部', '机场推荐', '机场线路', '机场套餐', '品牌评测', '客户端和技术'];
+---
+<BaseLayout
+  title="机场知识库与36篇原创深度文章｜线路、套餐、品牌评测与教程 | 2027机场推荐"
+  description="浏览2027机场推荐全库36篇原创深度文章，覆盖机场排行榜、VPN机场对比、IPLC/IEPL/BGP线路科普、套餐成本计算、AI/流媒体选型、热门品牌深度评测及全平台客户端教程。"
+  canonicalPath="/knowledge/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '机场知识库与深度文章', url: '/knowledge/' },
+  ]}
+>
+  <section class="section">
+    <div class="wrap">
+      <nav class="breadcrumb"><a href="/">首页</a><span>/</span><span>机场知识库（36篇原创）</span></nav>
+      <span class="section-eyebrow">KNOWLEDGE BASE · 36 ARTICLES</span>
+      <h1 class="section-title">2027机场知识库：36 篇原创深度评测与技术指南</h1>
+      <p class="section-lead">
+        全部文章采用 Answer First 结论前置结构，涵盖机场推荐、线路架构、套餐计算、品牌深度评测与客户端技术五大主题，支持按分类快速筛选。
+      </p>
+
+      <div class="filter-bar" id="articleCatBar">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            class={idx === 0 ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm'}
+            data-cat-btn={cat}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <div class="grid-3" id="articleGrid">
+        {articles.map((art) => (
+          <a
+            href={`/articles/${art.id}/`}
+            class="card"
+            data-article-cat={art.data.category}
+            style="display:flex;flex-direction:column;gap:10px;color:inherit;"
+          >
+            <img src={art.data.coverImage} alt={art.data.coverAlt} width="800" height="360" style="border-radius:12px;" loading="lazy" />
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <span class="pill pill-teal">{art.data.category}</span>
+              {art.data.isPillar && <span class="pill pill-amber">4500+ 支柱文</span>}
+            </div>
+            <h2 style="margin:0;font-size:1.06rem;color:var(--ink-primary);line-height:1.42;">{art.data.title}</h2>
+            <p style="margin:0;font-size:0.87rem;color:var(--ink-muted);line-height:1.6;">{art.data.summary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    const bar = document.getElementById('articleCatBar');
+    const grid = document.getElementById('articleGrid');
+    if (bar && grid) {
+      bar.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cat-btn]');
+        if (!btn) return;
+        const cat = btn.getAttribute('data-cat-btn');
+        bar.querySelectorAll('[data-cat-btn]').forEach((b) => {
+          b.className = b === btn ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
+        });
+        grid.querySelectorAll('[data-article-cat]').forEach((card) => {
+          card.style.display = cat === '全部' || card.getAttribute('data-article-cat') === cat ? 'flex' : 'none';
+        });
+      });
+    }
+  </script>
+</BaseLayout>

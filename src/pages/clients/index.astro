@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="2027机场客户端推荐｜Clash Verge Rev、Shadowrocket、Mihomo与sing-box | 2027机场推荐"
+  description="汇总Windows、macOS、iOS与Android全平台主流机场客户端：Clash Verge Rev、v2rayN、Shadowrocket、Stash、Mihomo与sing-box协议支持与选型建议。"
+  canonicalPath="/clients/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '机场客户端推荐', url: '/clients/' },
+  ]}
+>
+  <section class="section">
+    <div class="wrap">
+      <nav class="breadcrumb"><a href="/">首页</a><span>/</span><span>全平台机场客户端</span></nav>
+      <div class="hero-panel" style="grid-template-columns:minmax(0,1.15fr) minmax(0,0.95fr);margin-bottom:32px;">
+        <div>
+          <span class="hero-badge">CLIENTS · 2026–2027</span>
+          <h1 class="hero-title" style="font-size:clamp(1.6rem,2.7vw,2.3rem);">全平台机场客户端推荐与协议兼容对照</h1>
+          <p class="hero-subtitle">
+            在原版 Clash 停更后，2026–2027 年已全面进入 Mihomo（Clash.Meta 延续）与 sing-box 双核时代。选择合适的现代客户端才能充分发挥 VLESS、REALITY 与 Hysteria 2 协议优势。
+          </p>
+          <div class="hero-actions">
+            <a href="/tutorials/" class="btn btn-primary">查看订阅导入教程</a>
+            <a href="/troubleshooting/" class="btn btn-outline">连接与 DNS 排错</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="/images/illustrations/client-tutorial-cover.svg" alt="全平台机场客户端教程插画" width="800" height="360" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <article class="card" id="windows">
+          <span class="pill pill-sky" style="margin-bottom:8px;">Windows 平台</span>
+          <h2 style="margin:0 0 10px;font-family:var(--serif);color:var(--ink-primary);">Clash Verge Rev &amp; v2rayN</h2>
+          <p style="margin:0 0 10px;"><strong>Clash Verge Rev</strong> 基于 Tauri 2 与 Mihomo 内核，界面清晰、内存占用友好，内置一键服务模式与 TUN 虚拟网卡，适合绝大多数 Windows 10/11 用户。</p>
+          <p style="margin:0;"><strong>v2rayN</strong> 支持在 Xray-core、sing-box 与 Mihomo 内核间灵活切换，适合习惯经典节点列表与手工路由配置的进阶玩家。</p>
+        </article>
+
+        <article class="card" id="macos">
+          <span class="pill pill-teal" style="margin-bottom:8px;">macOS 平台</span>
+          <h2 style="margin:0 0 10px;font-family:var(--serif);color:var(--ink-primary);">Clash Verge Rev &amp; sing-box</h2>
+          <p style="margin:0 0 10px;"><strong>Clash Verge Rev（macOS 版）</strong> 提供 Apple Silicon（M1–M4）与 Intel 原生安装包，完美支持菜单栏快捷切节点与规则分流。</p>
+          <p style="margin:0;"><strong>sing-box</strong> 作为新一代通用代理平台，提供原生苹果生态 App 与轻量 JSON 规则集，适合追求极简低耗的开发者。</p>
+        </article>
+
+        <article class="card" id="ios">
+          <span class="pill pill-amber" style="margin-bottom:8px;">iOS / iPadOS 平台</span>
+          <h2 style="margin:0 0 10px;font-family:var(--serif);color:var(--ink-primary);">Shadowrocket（小火箭） &amp; Stash</h2>
+          <p style="margin:0 0 10px;"><strong>Shadowrocket</strong> 是一次性买断的全协议客户端，兼容 SS/Trojan/VLESS/REALITY/Hysteria 2，支持扫码与一键导入。提醒：务必仅在 App Store 使用海外 Apple ID 下载，切勿登录系统 iCloud。</p>
+          <p style="margin:0;"><strong>Stash</strong> 原生兼容 Clash YAML 配置与分流规则，适合希望在手机与电脑复用同一套 Clash 规则的用户。</p>
+        </article>
+
+        <article class="card" id="android">
+          <span class="pill pill-teal" style="margin-bottom:8px;">Android 平台</span>
+          <h2 style="margin:0 0 10px;font-family:var(--serif);color:var(--ink-primary);">Mihomo 系客户端 &amp; sing-box</h2>
+          <p style="margin:0 0 10px;">安卓端首选基于 Mihomo 内核的开源客户端（如 Clash Meta for Android 延续版本或 FlClash），导入机场 Clash 订阅即可自动分流，并支持按 App 绕过国内银行与网银应用。</p>
+          <p style="margin:0;"><strong>sing-box for Android / v2rayNG</strong> 同样轻巧稳定，对 VLESS+REALITY 与 Hysteria 2 支持完善。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

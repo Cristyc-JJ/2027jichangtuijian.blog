@@ -1,0 +1,150 @@
+---
+import plans from '../data/plans.json';
+import brands from '../data/brands.json';
+
+const brandMap = Object.fromEntries(brands.map((b) => [b.slug, b]));
+---
+<div class="plan-explorer-root">
+  <div class="filter-bar">
+    <select class="filter-select" data-plan-role="cycle" aria-label="按计费周期筛选">
+      <option value="all">全部周期（月/季/半年/年/不限时）</option>
+      <option value="monthly">月付套餐</option>
+      <option value="quarterly">季付套餐</option>
+      <option value="halfyear">半年付套餐</option>
+      <option value="annual">年付套餐</option>
+      <option value="onetime">一次性不限时流量包</option>
+    </select>
+
+    <select class="filter-select" data-plan-role="budget" aria-label="按月均预算筛选">
+      <option value="all">全部预算区间</option>
+      <option value="10">10元以内（月均）</option>
+      <option value="15">15元以内（月均）</option>
+      <option value="20">20元以内（月均）</option>
+      <option value="30">30元以内（月均）</option>
+      <option value="50">50元以内（月均）</option>
+      <option value="100">100元以内（月均）</option>
+    </select>
+
+    <select class="filter-select" data-plan-role="traffic" aria-label="按流量档位筛选">
+      <option value="all">全部流量档位</option>
+      <option value="50">50GB 及以上</option>
+      <option value="100">100GB 及以上</option>
+      <option value="200">200GB 及以上</option>
+      <option value="300">300GB 及以上</option>
+      <option value="500">500GB 及以上</option>
+      <option value="1000">1TB 及以上</option>
+    </select>
+
+    <select class="filter-select" data-plan-role="sort" aria-label="套餐排序">
+      <option value="pergb-asc">按每 GB 成本：由低到高</option>
+      <option value="price-asc">按套餐总价：由低到高</option>
+      <option value="traffic-desc">按流量额度：由高到低</option>
+    </select>
+  </div>
+
+  <div class="table-shell">
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>机场品牌</th>
+            <th>套餐名称</th>
+            <th>周期</th>
+            <th>参考价格</th>
+            <th>流量额度</th>
+            <th>折合每 GB</th>
+            <th>倍率 / 线路</th>
+            <th>优惠码</th>
+            <th>入口</th>
+          </tr>
+        </thead>
+        <tbody data-plan-role="tbody">
+          {plans.map((p) => {
+            const brand = brandMap[p.brandSlug];
+            return (
+              <tr
+                data-cycle={p.cycle}
+                data-budget={p.monthlyEquivalent}
+                data-price={p.price}
+                data-traffic={p.trafficGb}
+                data-pergb={p.perGb}
+              >
+                <td>
+                  <a href={`/brands/${p.brandSlug}/`} style="font-weight:800;color:var(--ink-primary);">
+                    {p.brandName}
+                  </a>
+                </td>
+                <td>
+                  <strong>{p.planName}</strong>
+                  <div style="font-size:0.78rem;color:var(--ink-muted);">{p.note}</div>
+                </td>
+                <td><span class="pill pill-sky">{p.cycleLabel}</span></td>
+                <td><strong style="color:var(--accent-teal);">¥{p.price}</strong></td>
+                <td>{p.trafficLabel}</td>
+                <td><strong>¥{p.perGb.toFixed(3)}/GB</strong></td>
+                <td style="font-size:0.84rem;">{p.multiplier} · {p.lineType}</td>
+                <td>
+                  <button type="button" class="coupon-btn" data-copy-code={p.couponCode}>
+                    {p.couponCode}
+                  </button>
+                </td>
+                <td>
+                  <a
+                    href={brand?.registerUrl || `/brands/${p.brandSlug}/`}
+                    target="_blank"
+                    rel="nofollow noopener noreferrer"
+                    class="btn btn-primary btn-sm"
+                  >
+                    官网查看
+                  </a>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p style="font-size:0.84rem;color:var(--ink-muted);margin-top:12px;">
+    说明：以上仅纳入已交叉核验具体流量与价格的套餐记录；其余仅公示起步原价或实时动态调价的档位（如边缘节点限时年付/不限时档、云界线至神行加速实时档位），请点击对应品牌详情页或官网核对最新结算价。
+  </p>
+</div>
+
+<script is:inline>
+  document.querySelectorAll('.plan-explorer-root').forEach((root) => {
+    const cycleEl = root.querySelector('[data-plan-role="cycle"]');
+    const budgetEl = root.querySelector('[data-plan-role="budget"]');
+    const trafficEl = root.querySelector('[data-plan-role="traffic"]');
+    const sortEl = root.querySelector('[data-plan-role="sort"]');
+    const tbody = root.querySelector('[data-plan-role="tbody"]');
+
+    function updatePlans() {
+      if (!tbody) return;
+      const cycle = cycleEl?.value || 'all';
+      const budget = budgetEl?.value || 'all';
+      const traffic = trafficEl?.value || 'all';
+      const sort = sortEl?.value || 'pergb-asc';
+
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      rows.sort((a, b) => {
+        if (sort === 'price-asc') return Number(a.dataset.price) - Number(b.dataset.price);
+        if (sort === 'traffic-desc') return Number(b.dataset.traffic) - Number(a.dataset.traffic);
+        return Number(a.dataset.pergb) - Number(b.dataset.pergb);
+      });
+
+      rows.forEach((row) => {
+        const matchCycle = cycle === 'all' || row.dataset.cycle === cycle;
+        const matchBudget = budget === 'all' || Number(row.dataset.budget) <= Number(budget);
+        const matchTraffic = traffic === 'all' || Number(row.dataset.traffic) >= Number(traffic);
+        row.style.display = matchCycle && matchBudget && matchTraffic ? '' : 'none';
+        tbody.appendChild(row);
+      });
+    }
+
+    cycleEl?.addEventListener('change', updatePlans);
+    budgetEl?.addEventListener('change', updatePlans);
+    trafficEl?.addEventListener('change', updatePlans);
+    sortEl?.addEventListener('change', updatePlans);
+    updatePlans();
+  });
+</script>

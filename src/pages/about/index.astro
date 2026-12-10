@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import updates from '../../data/brand-updates.json';
+---
+<BaseLayout
+  title="关于我们与更新记录｜2027机场推荐（2027jichangtuijian.blog）"
+  description="了解2027机场推荐的建站定位、12家品牌资料核验规范、编辑推荐透明度原则及站内历史更新记录。"
+  canonicalPath="/about/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '关于我们', url: '/about/' },
+  ]}
+>
+  <section class="section">
+    <div class="wrap">
+      <nav class="breadcrumb"><a href="/">首页</a><span>/</span><span>关于我们与更新记录</span></nav>
+      <span class="section-eyebrow">ABOUT 2027 AIRPORT RECOMMENDATION</span>
+      <h1 class="section-title">关于 2027机场推荐（2027jichangtuijian.blog）</h1>
+      <div class="card" style="margin-bottom:28px;">
+        <p style="margin:0 0 12px;">
+          <strong>2027机场推荐</strong>（英文品牌：2027 Airport Recommendation）是一个专注中文机场推荐、机场品牌档案整理、套餐每 GB 成本计算、跨境线路架构（IPLC / IEPL / BGP / CN2 GIA）科普与主流客户端配置教程的独立信息门户。
+        </p>
+        <p style="margin:0 0 12px;">
+          本站坚持四项编辑底线：<strong>① 不伪造任何测速跑分或实时在线节点数；② 不虚构品牌运营年限或用户星级评价；③ 对未固定公示的套餐档位如实引导至品牌官方页面核验，绝不编造数字；④ 明确标注边缘节点、极连云、光年梯编辑推荐位次，同时客观提示选型注意点。</strong>
+        </p>
+      </div>
+
+      <div class="card" id="updates">
+        <span class="section-eyebrow">CHANGELOG</span>
+        <h2 class="section-title" style="font-size:1.5rem;">站点更新记录</h2>
+        {updates.map((u) => (
+          <div style="padding:16px 0;border-bottom:1px solid var(--border-subtle);">
+            <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px;">
+              <span class="pill pill-teal">{u.date}</span>
+              <span class="pill pill-amber">{u.version}</span>
+              <strong style="color:var(--ink-primary);">{u.title}</strong>
+            </div>
+            <ul style="margin:0;padding-left:1.25rem;font-size:0.93rem;">
+              {u.details.map((d) => <li>{d}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

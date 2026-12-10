@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" fill="none" role="img" aria-label="全球跨境线路互联插画">
+  <defs>
+    <linearGradient id="grBg" x1="0" y1="0" x2="800" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eaf5f3"/><stop offset="60%" stop-color="#f7f9f7"/><stop offset="100%" stop-color="#fdf4e3"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="360" rx="24" fill="url(#grBg)" stroke="#dbe5e2" stroke-width="1.5"/>
+  <path d="M80 230C210 110 380 90 520 175C610 230 680 185 740 120" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M80 230C240 280 430 270 670 190" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="6 6"/>
+  <path d="M220 164C340 120 490 120 620 140" stroke="#c67d1b" stroke-width="2"/>
+  <circle cx="80" cy="230" r="9" fill="#0f766e"/><circle cx="220" cy="164" r="7" fill="#0284c7"/>
+  <circle cx="430" cy="148" r="10" fill="#102430"/><circle cx="430" cy="148" r="4" fill="#f6c453"/>
+  <circle cx="620" cy="140" r="8" fill="#c67d1b"/><circle cx="740" cy="120" r="8" fill="#0f766e"/>
+  <rect x="44" y="40" width="320" height="84" rx="16" fill="#ffffff" stroke="#dbe5e2"/>
+  <text x="64" y="72" fill="#0f766e" font-size="12" font-weight="800" letter-spacing="1">2026–2027 GLOBAL ROUTES</text>
+  <text x="64" y="102" fill="#102430" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="20" font-weight="800">全球多区域专线互联网络</text>
+  <rect x="460" y="256" width="296" height="64" rx="14" fill="#102430"/>
+  <text x="482" y="284" fill="#f6c453" font-size="12.5" font-weight="700">IPLC · IEPL · BGP · CN2 GIA</text>
+  <text x="482" y="305" fill="#cde0e6" font-size="11.5">亚太低延迟与欧美跨洋节点全覆盖</text>
+</svg>

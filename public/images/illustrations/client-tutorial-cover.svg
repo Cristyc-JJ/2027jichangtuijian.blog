@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" fill="none" role="img" aria-label="全平台机场客户端订阅配置教程插画">
+  <rect width="800" height="360" rx="24" fill="#eef4f2" stroke="#dbe5e2" stroke-width="1.5"/>
+  <text x="48" y="72" fill="#0f766e" font-size="13" font-weight="800" letter-spacing="1">MULTI-PLATFORM CLIENT GUIDES</text>
+  <text x="48" y="116" fill="#102430" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="29" font-weight="900">Windows · macOS · iOS · Android 客户端指南</text>
+  <text x="48" y="150" fill="#5c707c" font-size="15">Clash Verge Rev · Mihomo · Shadowrocket · sing-box · v2rayN 订阅导入与排错</text>
+  <rect x="48" y="192" width="165" height="118" rx="16" fill="#ffffff" stroke="#dbe5e2"/>
+  <text x="68" y="226" fill="#0284c7" font-size="13" font-weight="800">Windows</text>
+  <text x="68" y="256" fill="#102430" font-size="14" font-weight="700">Clash Verge Rev</text>
+  <text x="68" y="282" fill="#5c707c" font-size="12">v2rayN / TUN 模式</text>
+  <rect x="228" y="192" width="165" height="118" rx="16" fill="#ffffff" stroke="#dbe5e2"/>
+  <text x="248" y="226" fill="#0f766e" font-size="13" font-weight="800">macOS</text>
+  <text x="248" y="256" fill="#102430" font-size="14" font-weight="700">Clash / Mihomo</text>
+  <text x="248" y="282" fill="#5c707c" font-size="12">sing-box / 分流规则</text>
+  <rect x="408" y="192" width="165" height="118" rx="16" fill="#ffffff" stroke="#dbe5e2"/>
+  <text x="428" y="226" fill="#c67d1b" font-size="13" font-weight="800">iOS / iPadOS</text>
+  <text x="428" y="256" fill="#102430" font-size="14" font-weight="700">Shadowrocket</text>
+  <text x="428" y="282" fill="#5c707c" font-size="12">Stash / 扫码订阅</text>
+  <rect x="588" y="192" width="164" height="118" rx="16" fill="#102430"/>
+  <text x="608" y="226" fill="#f6c453" font-size="13" font-weight="800">Android</text>
+  <text x="608" y="256" fill="#ffffff" font-size="14" font-weight="700">Mihomo / sing-box</text>
+  <text x="608" y="282" fill="#a7c4cf" font-size="12">v2rayNG / 规则分流</text>
+</svg>

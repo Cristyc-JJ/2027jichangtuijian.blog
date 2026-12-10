@@ -1,0 +1,231 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandLogo from '../../components/BrandLogo.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import brands from '../../data/brands.json';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article, allArticles: articles },
+  }));
+}
+
+const { article, allArticles } = Astro.props;
+const { Content, headings } = await render(article);
+const zhCharCount = ((article.body || '').match(/[\u4e00-\u9fff]/g) || []).length;
+const readingMinutes = Math.max(5, Math.ceil(zhCharCount / 420));
+
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const relatedBrands = article.data.relatedBrands
+  .map((slug) => brands.find((b) => b.slug === slug))
+  .filter((b): b is (typeof brands)[number] => Boolean(b));
+
+const relatedArticles = allArticles
+  .filter((a) => a.id !== article.id)
+  .sort((a, b) => {
+    const aSame = a.data.category === article.data.category ? 0 : 1;
+    const bSame = b.data.category === article.data.category ? 0 : 1;
+    return aSame - bSame || a.id.localeCompare(b.id);
+  })
+  .slice(0, 4);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.data.title,
+  description: article.data.description,
+  datePublished: article.data.publishedAt,
+  dateModified: article.data.updatedAt,
+  author: { '@type': 'Organization', name: '2027机场推荐' },
+  publisher: {
+    '@type': 'Organization',
+    name: '2027机场推荐',
+    logo: { '@type': 'ImageObject', url: 'https://2027jichangtuijian.blog/brand/logo.png' },
+  },
+  image: `https://2027jichangtuijian.blog${article.data.coverImage}`,
+};
+
+const faqSchema =
+  article.data.faqs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: article.data.faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      }
+    : null;
+
+const howToSchema =
+  article.data.howToSteps && article.data.howToSteps.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'HowTo',
+        name: article.data.title,
+        step: article.data.howToSteps.map((s) => ({
+          '@type': 'HowToStep',
+          name: s.name,
+          text: s.text,
+        })),
+      }
+    : null;
+
+const schemas = [
+  articleSchema,
+  ...(faqSchema ? [faqSchema] : []),
+  ...(howToSchema ? [howToSchema] : []),
+];
+---
+<BaseLayout
+  title={article.data.seoTitle}
+  description={article.data.description}
+  canonicalPath={`/articles/${article.id}/`}
+  ogImage={article.data.coverImage}
+  pageType="article"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '深度文章库', url: '/knowledge/' },
+    { name: article.data.title, url: `/articles/${article.id}/` },
+  ]}
+  schemas={schemas}
+>
+  <section class="section">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span>
+        <a href="/knowledge/">知识与文章</a><span>/</span>
+        <span>{article.data.category}</span>
+      </nav>
+
+      <div class="article-layout">
+        <div>
+          <article class="article-prose">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;">
+              <span class="pill pill-teal">{article.data.category}</span>
+              {article.data.isPillar && <span class="pill pill-amber">深度支柱长文</span>}
+              <span style="font-size:0.84rem;color:var(--ink-muted);">
+                发布：{article.data.publishedAt} · 更新：{article.data.updatedAt} · 阅读时间：约 {readingMinutes} 分钟（{zhCharCount} 汉字）
+              </span>
+            </div>
+
+            <h1 style="font-family:var(--serif);font-size:clamp(1.6rem,2.7vw,2.25rem);color:var(--ink-primary);line-height:1.25;margin:0 0 16px;">
+              {article.data.title}
+            </h1>
+
+            <div style="background:rgba(217,180,91,0.1);border:1px solid var(--border-gold);border-radius:14px;padding:16px 18px;margin-bottom:22px;">
+              <strong style="color:var(--accent-gold-bright);display:block;margin-bottom:6px;">核心结论摘要（Answer First）</strong>
+              <p style="margin:0;font-size:0.95rem;color:#e6eef8;">{article.data.summary}</p>
+            </div>
+
+            <img
+              src={article.data.coverImage}
+              alt={article.data.coverAlt}
+              width="800"
+              height="360"
+              style="width:100%;border-radius:16px;margin-bottom:24px;border:1px solid var(--border-subtle);"
+            />
+
+            <Content />
+
+            {article.data.faqs.length > 0 && (
+              <section style="margin-top:34px;">
+                <h2 id="article-faq">本文常见问题 FAQ</h2>
+                <FaqAccordion
+                  items={article.data.faqs.map((f, i) => ({
+                    id: `${article.id}-faq-${i + 1}`,
+                    category: article.data.category,
+                    q: f.q,
+                    a: f.a,
+                  }))}
+                />
+              </section>
+            )}
+
+            <section style="margin-top:30px;padding-top:20px;border-top:1px dashed var(--border-subtle);font-size:0.86rem;color:var(--ink-muted);">
+              <p style="margin:0 0 6px;"><strong>资料来源与核验说明：</strong>本文所涉线路架构、套餐价格、流量倍率与协议支持信息均依据各机场品牌官方公开页面及 2027机场推荐数据库（2026-12-10 核验版）整理；客户端配置步骤参考 Clash Verge Rev、Mihomo、Shadowrocket 与 sing-box 官方技术文档。</p>
+              <p style="margin:0;"><strong>更新记录：</strong>{article.data.updatedAt} 完成审校发布；套餐档位与节点地区请以各品牌官方实时页面为准，本站不承诺任何服务永久稳定。</p>
+            </section>
+          </article>
+
+          <!-- Brand Internal Links -->
+          {relatedBrands.length > 0 && (
+            <div class="card" style="margin-top:24px;">
+              <h2 style="margin:0 0 14px;font-size:1.2rem;font-family:var(--serif);color:var(--ink-primary);">本文关联机场品牌档案</h2>
+              <div class="grid-3">
+                {relatedBrands.map((b) => (
+                  <div style="background:var(--bg-soft);border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <BrandLogo src={b.logo} alt={b.logoAlt} size={40} />
+                      <div>
+                        <strong style="display:block;color:var(--ink-primary);">{b.name}</strong>
+                        <span style="font-size:0.78rem;color:var(--ink-muted);">{b.lineArchitecture}</span>
+                      </div>
+                    </div>
+                    <div style="font-size:0.85rem;">参考月付：<strong>{b.monthlyPriceLabel}</strong></div>
+                    <div style="display:flex;gap:6px;">
+                      <a href={`/brands/${b.slug}/`} class="btn btn-outline btn-sm" style="flex:1;">档案</a>
+                      {b.registerUrl ? (
+                        <a href={b.registerUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="flex:1;">官网</a>
+                      ) : (
+                        <span class="pill" style="flex:1;justify-content:center;font-size:0.74rem;">核验中</span>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <!-- Related Articles -->
+          <div class="card" style="margin-top:24px;">
+            <h2 style="margin:0 0 14px;font-size:1.2rem;font-family:var(--serif);color:var(--ink-primary);">延伸阅读：相关深度文章</h2>
+            <div class="grid-2">
+              {relatedArticles.map((ra) => (
+                <a href={`/articles/${ra.id}/`} style="padding:14px;border:1px solid var(--border-subtle);border-radius:12px;color:inherit;display:block;">
+                  <span class="pill pill-teal" style="margin-bottom:6px;">{ra.data.category}</span>
+                  <strong style="display:block;color:var(--ink-primary);line-height:1.4;">{ra.data.title}</strong>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Sidebar TOC -->
+        <aside class="toc-sidebar">
+          <div class="toc-box">
+            <h3>本页内容目录</h3>
+            <ul class="toc-list">
+              {tocHeadings.map((h) => (
+                <li style={h.depth === 3 ? 'padding-left:12px;' : ''}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+              {article.data.faqs.length > 0 && (
+                <li><a href="#article-faq">本文常见问题 FAQ</a></li>
+              )}
+            </ul>
+          </div>
+
+          <div class="card-ink" style="padding:20px;">
+            <span class="pill pill-amber" style="margin-bottom:10px;">编辑第一主推</span>
+            <h3 style="margin:0 0 8px;font-size:1.1rem;color:#ffffff;">边缘节点 EdgeNova</h3>
+            <p style="margin:0 0 12px;font-size:0.86rem;color:#cde0e6;">
+              全线 IPLC 专线 · ¥22/月（120GB）· 全节点 1x 倍率 · 不限设备数 · 参考码 xk808
+            </p>
+            <div style="display:grid;gap:8px;">
+              <a href="/brands/edgenova/" class="btn btn-outline btn-sm">查看品牌详情</a>
+              <a href="https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9" target="_blank" rel="nofollow noopener noreferrer" class="btn btn-primary btn-sm">
+                前往官网查看 →
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

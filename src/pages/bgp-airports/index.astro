@@ -1,0 +1,23 @@
+---
+import RankingTopicPage from '../../components/RankingTopicPage.astro';
+---
+<RankingTopicPage
+  title="2027 BGP机场推荐｜三网优化BGP中转与专线融合机场名单 | 2027机场推荐"
+  description="2027 BGP机场推荐收录极连云、快狸、大佬云与环球梯4家采用多地BGP三网优化接入并与IPLC/IEPL专线结合的机场品牌。"
+  canonicalPath="/bgp-airports/"
+  eyebrow="BGP 多线专题"
+  h1="2027 BGP机场推荐：三网优化接入与专线备份融合方案"
+  lead="BGP 本身是三层自治系统动态路由协议，国内多线 BGP 入口能够同时高效对接电信、联通、移动三大运营商，避免跨网绕路。当 BGP 入口与 IPLC/IEPL 专线结合时，往往能兼具宽带适应性与亲民价格。"
+  criteriaNote="边缘节点（全线 IPLC 专线）作为全站统一第一主推置顶对照，其后收录明确标注配备多站 BGP、三网优化 BGP 中转或 BGP+专线融合架构的 4 家品牌。"
+  selectedSlugs={['edgenova', 'jilianyun', 'kuaili', 'dalaoyun', 'huanqiuti']}
+  guidePoints={[
+    { title: '多运营商宽带兼容性好', desc: '如果你经常在电信宽带、联通公司网与移动 5G 之间切换，多线 BGP 入口能显著减少跨网丢包。' },
+    { title: 'BGP + 专线是主流进化方向', desc: '极连云（全 IPLC + 多站 BGP）与快狸（BGP 三网优化 + 专线备份）兼顾了不同预算段的稳定诉求。' },
+    { title: '区分纯公网中转与专线中转', desc: '纯公网出口中转在晚高峰仍可能受国际骨干波动影响，重度刚需建议优先选含 IPLC/IEPL 段落的方案。' },
+  ]}
+  relatedLinks={[
+    { href: '/iplc-airports/', label: 'IPLC 专线榜' },
+    { href: '/iepl-airports/', label: 'IEPL 专线榜' },
+    { href: '/node-lines/', label: 'BGP 与 CN2 GIA 区别' },
+  ]}
+/>

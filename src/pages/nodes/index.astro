@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const regionDetails = [
+  { name: '香港机场节点', code: 'HK', latency: '近距低延迟', ai: '不建议（多数主流 AI 限制香港 IP）', best: '华南用户日常极速浏览、港台流媒体、开发者文档检索。' },
+  { name: '日本机场节点', code: 'JP', latency: '亚太低延迟', ai: '广泛可用（视具体落地 IP 纯净度）', best: '华东/北方低延迟主力、ChatGPT/Claude/Gemini、日区流媒体与动画平台。' },
+  { name: '新加坡机场节点', code: 'SG', latency: '亚太均衡', ai: '广泛可用（热门全能备选）', best: '华南与三网综合平衡、跨境电商、东南亚业务、AI 与日常办公。' },
+  { name: '美国机场节点', code: 'US', latency: '跨洋中延迟', ai: '首选主力（功能更新最早最全）', best: 'OpenAI/Anthropic/Google AI 全功能体验、美区流媒体片库、北美商务。' },
+  { name: '台湾机场节点', code: 'TW', latency: '近距低延迟', ai: '部分可用（视落地 IP 状态）', best: '中文资讯与台湾本地流媒体、近距离低延迟备选。' },
+  { name: '韩国机场节点', code: 'KR', latency: '东北亚近距', ai: '一般作为备选', best: '韩服游戏、韩区流媒体及东北亚地区专项需求。' },
+  { name: '欧洲机场节点', code: 'EU', latency: '跨陆中延迟', ai: '英/德/荷等区可用', best: '欧洲跨境电商后台、欧区流媒体与学术机构资源。' },
+];
+---
+<BaseLayout
+  title="2027机场节点推荐：线路架构、地区选择与订阅指南 | 2027机场推荐"
+  description="详解香港、日本、新加坡、美国、台湾、韩国与欧洲机场节点的延迟规律、AI工具（ChatGPT/Claude/Gemini）兼容注意事项与流媒体选点策略。"
+  canonicalPath="/nodes/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '机场节点地区', url: '/nodes/' },
+  ]}
+>
+  <section class="section">
+    <div class="wrap">
+      <nav class="breadcrumb"><a href="/">首页</a><span>/</span><span>机场节点地区指南</span></nav>
+      <span class="section-eyebrow">NODE REGIONS &amp; ROUTING</span>
+      <h1 class="section-title">机场节点地区选择指南：港、日、新、美、台、韩、欧全解析</h1>
+      <p class="section-lead">
+        选错落地地区会导致“延迟只有 25ms 却打不开 ChatGPT”或“看剧片库不全”。以下按地区拆解通用用途与避坑要点（各品牌实际提供地区请以官网实时节点清单为准，本站不虚构未确认节点）。
+      </p>
+
+      <div style="margin-bottom:28px;">
+        <img src="/images/illustrations/node-topology.svg" alt="全球机场节点地区拓扑示意图" width="640" height="320" style="width:100%;max-height:360px;object-fit:contain;background:#fff;border-radius:20px;border:1px solid var(--border-subtle);" />
+      </div>
+
+      <div class="grid-2">
+        {regionDetails.map((r) => (
+          <article class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h2 style="margin:0;font-family:var(--serif);font-size:1.25rem;color:var(--ink-primary);">{r.name}</h2>
+              <span class="pill pill-sky">{r.code} · {r.latency}</span>
+            </div>
+            <p style="margin:0 0 8px;font-size:0.92rem;"><strong>AI 工具兼容参考：</strong>{r.ai}</p>
+            <p style="margin:0;font-size:0.92rem;color:var(--ink-muted);"><strong>推荐适用场景：</strong>{r.best}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

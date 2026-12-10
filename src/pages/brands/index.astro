@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandLogo from '../../components/BrandLogo.astro';
+import brands from '../../data/brands.json';
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '2027机场推荐12家品牌数据库',
+  itemListElement: brands.map((b) => ({
+    '@type': 'ListItem',
+    position: b.rank,
+    name: `${b.name} (${b.englishName})`,
+    url: `https://2027jichangtuijian.blog/brands/${b.slug}/`,
+  })),
+};
+---
+<BaseLayout
+  title="2027机场品牌数据库｜12家机场独立档案、官网入口与优惠码大全 | 2027机场推荐"
+  description="浏览2027机场推荐完整收录的12家机场品牌数据库：边缘节点、极连云、光年梯、速界、快狸、可信云、云界线、大佬云、环球梯、闪电鼠、榴莲云与神行加速。"
+  canonicalPath="/brands/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '机场品牌数据库', url: '/brands/' },
+  ]}
+  schemas={[itemListSchema]}
+>
+  <section class="section">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>12家机场品牌数据库</span>
+      </nav>
+
+      <span class="section-eyebrow">BRAND DIRECTORY · 12 PROFILES</span>
+      <h1 class="section-title">2027机场品牌数据库（12家独立档案）</h1>
+      <p class="section-lead">
+        每家品牌均经过公开资料交叉核验与本地化 Logo 校验，点击任意品牌卡片即可进入完整独立评测页，查看套餐记录、协议、客户端兼容性与优缺点分析。
+      </p>
+
+      <div class="grid-3">
+        {brands.map((b) => (
+          <article class={b.rank === 1 ? 'card-warm' : 'card'} style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <BrandLogo src={b.logo} alt={b.logoAlt} size={48} />
+                  <div>
+                    <span class={b.rank === 1 ? 'pill pill-amber' : 'pill pill-teal'} style="margin-bottom:4px;">
+                      #{String(b.rank).padStart(2, '0')} · {b.featuredRole}
+                    </span>
+                    <h2 style="margin:0;font-size:1.22rem;font-family:var(--serif);color:var(--ink-primary);">
+                      <a href={`/brands/${b.slug}/`} style="color:inherit;">{b.name}</a>
+                    </h2>
+                    <span style="font-size:0.8rem;color:var(--ink-muted);">{b.englishName}</span>
+                  </div>
+                </div>
+                <button type="button" class="coupon-btn" data-copy-code={b.couponCode}>{b.couponCode}</button>
+              </div>
+
+              <p style="margin:0 0 12px;font-size:0.91rem;">{b.summary}</p>
+
+              <div class="spec-grid">
+                <div class="spec-cell"><span class="spec-label">线路</span><span class="spec-value">{b.lineArchitecture}</span></div>
+                <div class="spec-cell"><span class="spec-label">月付</span><span class="spec-value">{b.monthlyPriceLabel}</span></div>
+                <div class="spec-cell"><span class="spec-label">流量</span><span class="spec-value">{b.monthlyTrafficLabel}</span></div>
+                <div class="spec-cell"><span class="spec-label">协议</span><span class="spec-value">{b.protocols.join('/')}</span></div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;margin-top:14px;">
+              <a href={`/brands/${b.slug}/`} class="btn btn-outline btn-sm" style="flex:1;">独立评测页</a>
+              {b.registerUrl ? (
+                <a href={b.registerUrl} target="_blank" rel="noopener noreferrer" class={b.rank === 1 ? 'btn btn-amber btn-sm' : 'btn btn-primary btn-sm'} style="flex:1;">
+                  官网入口 →
+                </a>
+              ) : (
+                <span class="pill" style="flex:1;justify-content:center;padding:6px 10px;">入口核验中</span>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="机场线路架构解析｜IPLC、IEPL、BGP与CN2 GIA区别与选型 | 2027机场推荐"
+  description="深入解析IPLC物理专线、IEPL以太网专线、BGP多线中转与CN2 GIA精品网的底层差异、晚高峰抗拥堵能力与适用场景，附原创暗色网络拓扑架构图。"
+  canonicalPath="/node-lines/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '机场线路知识', url: '/node-lines/' },
+  ]}
+>
+  <section class="editorial-hero" style="padding:28px 0 34px;">
+    <div class="wrap">
+      <nav class="breadcrumb"><a href="/">中文首页</a><span>›</span><span>机场线路架构</span></nav>
+      <span class="hero-badge">LINE ARCHITECTURE GUIDE</span>
+      <h1 class="editorial-h1" style="font-size:clamp(1.65rem,2.8vw,2.4rem);">机场线路架构全解析：IPLC、IEPL、BGP 与 CN2 GIA 有什么区别？</h1>
+      <p class="editorial-dek" style="margin-bottom:0;">
+        核心结论：追求 20:00–23:30 晚高峰低抖动优先考察 IPLC 或 IEPL 内网专线；预算友好且希望兼顾电信、联通、移动三网接入可选 BGP 中转叠加专线备份。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <img
+        src="/images/illustrations/dark-lines-diagram.svg"
+        alt="IPLC、IEPL、BGP与CN2 GIA四层跨境专线暗色架构图"
+        width="920"
+        height="340"
+        style="width:100%;border-radius:18px;margin-bottom:28px;"
+      />
+
+      <div class="table-shell" style="margin-bottom:28px;">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>线路类型</th>
+                <th>网络层级</th>
+                <th>是否经公网国际出口</th>
+                <th>晚高峰抗拥堵特征</th>
+                <th>带宽成本定位</th>
+                <th>本站代表品牌</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:var(--accent-gold-bright);">IPLC 国际专线</strong></td>
+                <td>Layer-1 物理点对点</td>
+                <td>否（运营商内网直传）</td>
+                <td>抖动与丢包极低，受超售比影响</td>
+                <td>高（主力高端首选）</td>
+                <td><a href="/brands/edgenova/">边缘节点</a>、<a href="/brands/jilianyun/">极连云</a>、<a href="/brands/lightyear/">光年梯</a></td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--accent-teal);">IEPL 以太专线</strong></td>
+                <td>Layer-2 企业以太网</td>
+                <td>否（运营商内网过境）</td>
+                <td>稳健低丢包，支持多入口弹性扩容</td>
+                <td>中高（性价比均衡）</td>
+                <td><a href="/brands/speedworld/">速界</a>、<a href="/brands/kosing/">可信云</a>、<a href="/brands/shandianshu/">闪电鼠</a></td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--accent-sky);">CN2 GIA</strong></td>
+                <td>Layer-3 电信精品公网</td>
+                <td>是（AS4809 高优先级）</td>
+                <td>明显优于普通 163 骨干，非电信跨网略弱</td>
+                <td>中（公网精品档）</td>
+                <td>适合电信宽带直连/中转场景</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#f3a374;">BGP 多线中转</strong></td>
+                <td>Layer-3 自治动态路由</td>
+                <td>视后端出口（公网或专线）</td>
+                <td>国内三网入口接入顺畅，稳定度取决于过境段</td>
+                <td>中低（入门与多线优选）</td>
+                <td><a href="/brands/kuaili/">快狸</a>、<a href="/brands/jilianyun/">极连云</a>、<a href="/brands/dalaoyun/">大佬云</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <h2 style="margin:0 0 8px;font-size:1.18rem;font-family:var(--serif);color:var(--accent-gold-bright);">IPLC 国际专线</h2>
+          <p style="margin:0 0 12px;font-size:0.9rem;">点对点端到端物理通道，常见广港、深港、沪日等核心跨境路径。延迟高度可预测，不因公网国际骨干波动而剧烈丢包，但仍需关注机场自身带宽超售控制。</p>
+          <a href="/iplc-airports/" class="btn btn-outline btn-sm">查看 IPLC 机场推荐 →</a>
+        </article>
+        <article class="card">
+          <h2 style="margin:0 0 8px;font-size:1.18rem;font-family:var(--serif);color:var(--accent-teal);">IEPL 以太网专线</h2>
+          <p style="margin:0 0 12px;font-size:0.9rem;">基于二层以太网封装的跨境专线，相比传统 SDH IPLC 更易于灵活调整带宽和部署多地 BGP 接入，因此在 15–25 元档位中普及率最高。</p>
+          <a href="/iepl-airports/" class="btn btn-outline btn-sm">查看 IEPL 机场推荐 →</a>
+        </article>
+        <article class="card">
+          <h2 style="margin:0 0 8px;font-size:1.18rem;font-family:var(--serif);color:var(--accent-sky);">BGP 与 CN2 GIA</h2>
+          <p style="margin:0 0 12px;font-size:0.9rem;">BGP 解决“用户到国内入口机房怎么走最快”，CN2 GIA 解决“公网出口走哪条路最不堵”。在现代机场中，BGP 多线入口常直接对接 IEPL/IPLC 过境段。</p>
+          <a href="/bgp-airports/" class="btn btn-outline btn-sm">查看 BGP 机场推荐 →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

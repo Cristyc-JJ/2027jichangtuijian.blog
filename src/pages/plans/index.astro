@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PlanExplorer from '../../components/PlanExplorer.astro';
+---
+<BaseLayout
+  title="2027机场套餐价格中心｜月付、季付、年付与一次性流量每GB对比 | 2027机场推荐"
+  description="2027机场套餐价格对比中心支持按月付、季付、半年付、年付及一次性不限时流量筛选，覆盖10元至100元预算与50GB至1TB+流量，自动换算每GB真实单价。"
+  canonicalPath="/plans/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '机场套餐价格', url: '/plans/' },
+  ]}
+>
+  <section class="section">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>机场套餐价格中心</span>
+      </nav>
+
+      <div class="hero-panel" style="grid-template-columns:minmax(0,1.2fr) minmax(0,0.9fr);margin-bottom:32px;">
+        <div>
+          <span class="hero-badge">PLANS &amp; COST PER GB</span>
+          <h1 class="hero-title" style="font-size:clamp(1.6rem,2.8vw,2.35rem);">2027机场套餐价格对比中心：月付、年付与一次性不限时</h1>
+          <p class="hero-subtitle">
+            本页收录已交叉核验具体流量与价格的真实套餐数据，支持按计费周期、预算区间（10–100元）与流量档位（50GB–1TB+）组合筛选，并自动换算每 GB 成本，帮你快速算出最划算的方案。
+          </p>
+          <div class="hero-actions">
+            <a href="#explorer" class="btn btn-primary">打开套餐筛选器</a>
+            <a href="#large-traffic" class="btn btn-outline">大流量与不限时指南</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="/images/illustrations/category-plans-cover.svg" alt="2027机场套餐价格与每GB成本计算封面" width="800" height="360" />
+        </div>
+      </div>
+
+      <div id="explorer" style="margin-bottom:40px;">
+        <PlanExplorer />
+      </div>
+
+      <div class="grid-2">
+        <article class="card" id="large-traffic">
+          <span class="pill pill-teal" style="margin-bottom:10px;">大流量机场套餐</span>
+          <h2 style="margin:0 0 10px;font-family:var(--serif);color:var(--ink-primary);">300GB–1.2TB/月大流量怎么选最省钱？</h2>
+          <p style="margin:0 0 12px;">
+            重度 4K 流媒体、远程云端代码拉取与多设备家庭共享用户，单月消耗通常超过 300GB。与其频繁购买高价重置流量包，不如直接选择大流量阶梯档位：
+          </p>
+          <ul style="margin:0;padding-left:1.2rem;">
+            <li><strong>极连云</strong>：旗舰 500GB/月 ¥61（¥0.122/GB）、尊享 1TB/月 ¥122（¥0.119/GB），全 1x 倍率。</li>
+            <li><strong>光年梯</strong>：专业 450GB/月 ¥68（¥0.151/GB）、至尊 900GB/月 ¥130（¥0.144/GB），VLESS/Hy2。</li>
+            <li><strong>速界</strong>：超速 300GB/月 ¥50、光速 600GB/月 ¥100、跃迁 1200GB/月 ¥200，支持季/半年/年付。</li>
+            <li><strong>快狸</strong>：灵狸标准版 250GB/月 ¥35（¥0.14/GB）、夜狸 500GB/月 ¥95。</li>
+          </ul>
+        </article>
+
+        <article class="card" id="onetime-traffic">
+          <span class="pill pill-amber" style="margin-bottom:10px;">一次性不限时流量包</span>
+          <h2 style="margin:0 0 10px;font-family:var(--serif);color:var(--ink-primary);">不限时流量套餐与月度套餐的适用边界</h2>
+          <p style="margin:0 0 12px;">
+            一次性流量包的显著优势是<strong>不按月清零</strong>，用完为止，非常适合作为第二条防失联备用线路或极轻度检索用户：
+          </p>
+          <ul style="margin:0;padding-left:1.2rem;">
+            <li><strong>极连云</strong>：明确公示 600GB 不限时套餐参考 ¥399（折合 ¥0.665/GB，1x 倍率）。</li>
+            <li><strong>边缘节点</strong>：支持不限时流量包，因存在不同阶段版本记录，请直接前往边缘节点官网核对实时档位与价格。</li>
+            <li><strong>选型建议</strong>：若你每月固定使用 100GB 以上，按月/年付费的每 GB 单价通常仅 ¥0.12–¥0.18，远低于不限时单价。</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

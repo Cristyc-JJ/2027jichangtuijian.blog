@@ -1,0 +1,291 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BrandLogo from '../../../components/BrandLogo.astro';
+import FaqAccordion from '../../../components/FaqAccordion.astro';
+import brands from '../../../data/brands.json';
+import plans from '../../../data/plans.json';
+
+export async function getStaticPaths() {
+  const allArticles = await getCollection('articles');
+  return brands.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand, allArticles },
+  }));
+}
+
+const { brand, allArticles } = Astro.props;
+const brandPlans = plans.filter((p) => p.brandSlug === brand.slug);
+const peerBrands = brands.filter((b) => b.slug !== brand.slug).slice(0, 4);
+const relatedArticles = allArticles
+  .filter((a) => a.data.relatedBrands.includes(brand.slug))
+  .sort((a, b) => a.id.localeCompare(b.id))
+  .slice(0, 4);
+
+const verdict =
+  brand.rank === 1
+    ? { label: '重点推荐', cls: 'top' }
+    : brand.rank <= 3
+    ? { label: '优先了解', cls: 'priority' }
+    : brand.rank <= 6
+    ? { label: '可对比观察', cls: 'compare' }
+    : { label: '按需选择', cls: 'ondemand' };
+
+const brandFaqs = [
+  {
+    id: `${brand.slug}-faq-1`,
+    category: brand.name,
+    q: `${brand.name}（${brand.englishName}）采用什么线路架构？`,
+    a: `根据公开资料核验，${brand.name}采用「${brand.lineArchitecture}」架构，支持 ${brand.protocols.join(' / ')} 协议，并适配 ${brand.clients.slice(0, 4).join('、')} 等主流客户端。`,
+  },
+  {
+    id: `${brand.slug}-faq-2`,
+    category: brand.name,
+    q: `${brand.name}的参考月付价格和优惠码是什么？`,
+    a: `${brand.name}当前参考月付为 ${brand.monthlyPriceLabel}（参考流量：${brand.monthlyTrafficLabel}），结账时可尝试输入参考优惠码「${brand.couponCode}」（${brand.couponNote}），实时价格请以官网结算页为准。`,
+  },
+  {
+    id: `${brand.slug}-faq-3`,
+    category: brand.name,
+    q: `第一次购买${brand.name}建议买月付还是直接买年付？`,
+    a: `由于机场行业普遍不提供无理由退款且各省电信/联通/移动宽带晚高峰路由不同，建议先通过月付套餐在本地宽带与手机网络下连续实测 1 周晚高峰，确认符合自身预期后再考虑长周期续费。`,
+  },
+  {
+    id: `${brand.slug}-faq-4`,
+    category: brand.name,
+    q: `${brand.name}支持哪些客户端和设备？`,
+    a: `${brand.name}设备策略为「${brand.deviceLimit}」，支持 ${brand.clients.join('、')} 等 Windows、macOS、iOS 与 Android 主流客户端导入订阅。`,
+  },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: `${brand.name}（${brand.englishName}）怎么样？2027套餐价格、线路架构与完整评测`,
+  description: brand.summary,
+  datePublished: '2026-12-10',
+  dateModified: '2026-12-10',
+  author: { '@type': 'Organization', name: '2027机场推荐' },
+  publisher: {
+    '@type': 'Organization',
+    name: '2027机场推荐',
+    logo: { '@type': 'ImageObject', url: 'https://2027jichangtuijian.blog/brand/logo.png' },
+  },
+  image: `https://2027jichangtuijian.blog${brand.logo}`,
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: brandFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+<BaseLayout
+  title={`${brand.name}机场介绍：套餐、${brand.lineArchitecture}与订阅使用指南 | 2027机场推荐`}
+  description={`${brand.name}（${brand.englishName}）独立档案与深度评测：${brand.lineArchitecture}，参考月付${brand.monthlyPriceLabel}，参考优惠码${brand.couponCode}，含协议、客户端兼容性、优缺点与选购建议。`}
+  canonicalPath={`/brands/${brand.slug}/`}
+  ogImage="/images/illustrations/dark-hero-topology.svg"
+  pageType="article"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '12家机场测评', url: '/brands/' },
+    { name: `${brand.name} (${brand.englishName})`, url: `/brands/${brand.slug}/` },
+  ]}
+  schemas={[articleSchema, faqSchema]}
+>
+  <!-- Dark Editorial Dossier Cover -->
+  <section class="editorial-hero" style="padding:28px 0 34px;">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">中文首页</a><span>›</span>
+        <a href="/brands/">机场测评档案库</a><span>›</span>
+        <span>R-{String(brand.rank).padStart(2, '0')} · {brand.name}</span>
+      </nav>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;margin-bottom:18px;">
+        <div style="display:flex;align-items:center;gap:16px;">
+          <BrandLogo src={brand.logo} alt={brand.logoAlt} size={66} />
+          <div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px;">
+              <span class="report-id">品牌评审档案 R-{String(brand.rank).padStart(2, '0')}</span>
+              <span class={`verdict-tag ${verdict.cls}`}>{verdict.label}</span>
+              <span class="pill pill-teal">{brand.lineArchitecture}</span>
+            </div>
+            <h1 class="editorial-h1" style="font-size:clamp(1.55rem,2.7vw,2.25rem);margin:0;">
+              {brand.name}（{brand.englishName}）怎么样？2027 线路与套餐完整评测
+            </h1>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+          <button type="button" class="coupon-btn" data-copy-code={brand.couponCode}>
+            优惠码：{brand.couponCode}（点击复制）
+          </button>
+          {brand.registerUrl ? (
+            <a
+              href={brand.registerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={brand.rank === 1 ? 'btn btn-amber' : 'btn btn-primary'}
+            >
+              前往{brand.name}官网注册 →
+            </a>
+          ) : (
+            <span class="pill pill-amber" style="padding:9px 14px;font-size:0.86rem;">
+              官方入口核验更新中（暂缓直达）
+            </span>
+          )}
+        </div>
+      </div>
+
+      <p class="editorial-dek" style="margin-bottom:18px;">{brand.summary}</p>
+
+      <div class="spec-grid">
+        <div class="spec-cell"><span class="spec-label">品牌定位</span><span class="spec-value">{brand.positioning}</span></div>
+        <div class="spec-cell"><span class="spec-label">线路架构</span><span class="spec-value">{brand.lineArchitecture}</span></div>
+        <div class="spec-cell"><span class="spec-label">月付起步</span><span class="spec-value">{brand.monthlyPriceLabel}</span></div>
+        <div class="spec-cell"><span class="spec-label">参考流量</span><span class="spec-value">{brand.monthlyTrafficLabel}</span></div>
+        <div class="spec-cell"><span class="spec-label">流量倍率</span><span class="spec-value">{brand.multiplier}</span></div>
+        <div class="spec-cell"><span class="spec-label">常见协议</span><span class="spec-value">{brand.protocols.join(' / ')}</span></div>
+        <div class="spec-cell"><span class="spec-label">设备策略</span><span class="spec-value">{brand.deviceLimit}</span></div>
+        <div class="spec-cell"><span class="spec-label">参考优惠码</span><span class="spec-value">{brand.couponCode}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <!-- Pros / Cons -->
+      <div class="grid-2" style="margin-bottom:26px;">
+        <div class="card" style="border-color:rgba(45,212,191,0.28);">
+          <h2 style="margin:0 0 12px;font-family:var(--serif);color:var(--accent-teal);">核心优势与亮点</h2>
+          <ul style="margin:0;padding-left:0;list-style:none;">
+            {brand.pros.map((item) => (
+              <li style="margin-bottom:8px;">✓ {item}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="card" style="border-color:rgba(224,122,63,0.3);">
+          <h2 style="margin:0 0 12px;font-family:var(--serif);color:#f3a374;">选购前需留意事项</h2>
+          <ul style="margin:0;padding-left:0;list-style:none;">
+            {brand.cons.map((item) => (
+              <li style="margin-bottom:8px;">• {item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Full Specs & Plans -->
+      <div class="card" style="margin-bottom:26px;">
+        <span class="section-eyebrow">VERIFIED SPECIFICATIONS</span>
+        <h2 class="section-title" style="font-size:1.5rem;">{brand.name}全维度档案与套餐记录</h2>
+        <div class="table-shell" style="margin-top:16px;">
+          <div class="table-scroll">
+            <table class="data-table" style="min-width:640px;">
+              <tbody>
+                <tr><th style="width:200px;background:#0a1222;color:var(--accent-gold-bright);">中英文品牌名称</th><td>{brand.name} / {brand.englishName}</td></tr>
+                <tr><th style="background:#0a1222;color:var(--accent-gold-bright);">线路架构</th><td>{brand.lineArchitecture}</td></tr>
+                <tr><th style="background:#0a1222;color:var(--accent-gold-bright);">支持协议</th><td>{brand.protocols.join(' / ')}</td></tr>
+                <tr><th style="background:#0a1222;color:var(--accent-gold-bright);">常见节点地区</th><td>{brand.nodeRegions.join('、')}（{brand.nodeRegionsNote}）</td></tr>
+                <tr><th style="background:#0a1222;color:var(--accent-gold-bright);">月付参考</th><td>{brand.monthlyPriceLabel} · {brand.monthlyTrafficLabel}</td></tr>
+                <tr><th style="background:#0a1222;color:var(--accent-gold-bright);">季付 / 半年付</th><td>季付：{brand.quarterlyPlan} ｜ 半年付：{brand.halfYearPlan}</td></tr>
+                <tr><th style="background:#0a1222;color:var(--accent-gold-bright);">年付参考</th><td>{brand.annualPlan}</td></tr>
+                <tr><th style="background:#0a1222;color:var(--accent-gold-bright);">一次性不限时包</th><td>{brand.oneTimePlan}</td></tr>
+                <tr><th style="background:#0a1222;color:var(--accent-gold-bright);">流量倍率与设备</th><td>倍率：{brand.multiplier} ｜ 设备：{brand.deviceLimit}</td></tr>
+                <tr><th style="background:#0a1222;color:var(--accent-gold-bright);">客户端兼容性</th><td>{brand.clients.join('、')}</td></tr>
+                <tr><th style="background:#0a1222;color:var(--accent-gold-bright);">适用场景</th><td>{brand.useCases.join(' · ')}</td></tr>
+                <tr><th style="background:#0a1222;color:var(--accent-gold-bright);">优惠码说明</th><td><code>{brand.couponCode}</code>（{brand.couponNote}）</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {brandPlans.length > 0 && (
+          <div style="margin-top:24px;">
+            <h3 style="margin:0 0 12px;color:#ffffff;">已核验套餐档位明细</h3>
+            <div class="table-shell">
+              <div class="table-scroll">
+                <table class="data-table" style="min-width:640px;">
+                  <thead>
+                    <tr>
+                      <th>套餐名称</th>
+                      <th>周期</th>
+                      <th>参考价格</th>
+                      <th>流量额度</th>
+                      <th>折合每 GB</th>
+                      <th>备注</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {brandPlans.map((p) => (
+                      <tr>
+                        <td><strong>{p.planName}</strong></td>
+                        <td><span class="pill pill-sky">{p.cycleLabel}</span></td>
+                        <td><strong style="color:var(--accent-gold-bright);">¥{p.price}</strong></td>
+                        <td>{p.trafficLabel}</td>
+                        <td>¥{p.perGb.toFixed(3)}/GB</td>
+                        <td style="font-size:0.86rem;color:var(--ink-muted);">{p.note}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <!-- In-depth editorial review -->
+      <article class="card" style="margin-bottom:26px;">
+        <span class="section-eyebrow">EDITORIAL REVIEW</span>
+        <h2 class="section-title" style="font-size:1.5rem;">{brand.name}深度点评与使用建议</h2>
+        <p style="font-size:1rem;margin:0 0 14px;">{brand.review}</p>
+        <p style="font-size:0.88rem;color:var(--ink-muted);margin:0;">
+          资料核验说明：本页档案核对日期为 2026-12-10。套餐价格、优惠码与节点地区可能随品牌官网运营策略动态调整，请以下单时官方页面实时展示为准。
+        </p>
+      </article>
+
+      <!-- Brand FAQ -->
+      <div style="margin-bottom:30px;">
+        <h2 class="section-title" style="font-size:1.5rem;">{brand.name}常见问题</h2>
+        <FaqAccordion items={brandFaqs} />
+      </div>
+
+      <!-- Related Articles -->
+      {relatedArticles.length > 0 && (
+        <div class="card" style="margin-bottom:26px;">
+          <h2 style="margin:0 0 14px;font-size:1.2rem;color:#ffffff;">与{brand.name}相关的深度阅读</h2>
+          <div class="grid-2">
+            {relatedArticles.map((ra) => (
+              <a href={`/articles/${ra.id}/`} style="padding:14px;border:1px solid var(--border-subtle);border-radius:12px;color:inherit;display:block;">
+                <span class="pill pill-teal" style="margin-bottom:6px;">{ra.data.category}</span>
+                <strong style="display:block;color:#ffffff;line-height:1.4;">{ra.data.title}</strong>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <!-- Peer Brands -->
+      <div class="card">
+        <h2 style="margin:0 0 16px;font-size:1.2rem;color:#ffffff;">继续对比其他机场品牌</h2>
+        <div class="grid-4">
+          {peerBrands.map((peer) => (
+            <a href={`/brands/${peer.slug}/`} class="card" style="padding:14px;color:inherit;display:flex;align-items:center;gap:10px;">
+              <BrandLogo src={peer.logo} alt={peer.logoAlt} size={36} />
+              <div>
+                <strong style="display:block;color:#ffffff;font-size:0.94rem;">{peer.name}</strong>
+                <span style="font-size:0.78rem;color:var(--accent-gold-bright);">{peer.monthlyPriceLabel}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

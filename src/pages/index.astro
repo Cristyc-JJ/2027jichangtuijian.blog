@@ -1,0 +1,626 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandLogo from '../components/BrandLogo.astro';
+import BrandComparisonTable from '../components/BrandComparisonTable.astro';
+import PlanExplorer from '../components/PlanExplorer.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import brands from '../data/brands.json';
+import updates from '../data/brand-updates.json';
+
+const top1 = brands[0]; // 边缘节点
+
+const allArticles = (await getCollection('articles')).sort((a, b) =>
+  a.id.localeCompare(b.id)
+);
+const spotlightArticles = allArticles.filter((a) =>
+  ['01-2026-2027-airport-ranking-comparison', '02-2027-airport-buying-guide-fast-stable', '10-iplc-vs-iepl-airport-differences', '17-how-to-calculate-airport-per-gb-cost', '27-clash-verge-rev-tutorial', '30-airport-troubleshooting-guide'].includes(a.id)
+);
+
+const anchorItems = [
+  { id: 'verdict', label: '推荐结论' },
+  { id: 'criteria', label: '排名逻辑' },
+  { id: 'matrix', label: '12家总表' },
+  { id: 'top-three', label: '前三品牌' },
+  { id: 'reports', label: '品牌报告' },
+  { id: 'lines', label: '线路架构' },
+  { id: 'plans', label: '套餐对比' },
+  { id: 'scenarios', label: '选购指南' },
+  { id: 'clients', label: '客户端' },
+  { id: 'faq', label: 'FAQ' },
+  { id: 'conclusion', label: '总结' },
+];
+
+const criteriaList = [
+  { num: '01', title: '线路架构（IPLC / IEPL / BGP / CN2 GIA）', desc: '区分运营商内网物理专线、二层以太专线与三层多线中转。晚高峰 20:00–23:30 的连通稳定度很大程度取决于是否绕开公网国际拥堵出口，以及国内入口是否具备冗余。' },
+  { num: '02', title: '套餐价格与流量结构', desc: '既看入门月付试水门槛（¥15–¥25），也看中高档位 200GB–1TB 的每 GB 折算单价，以及是否提供季付、年付或一次性不限时包等弹性计费周期。' },
+  { num: '03', title: '流量倍率透明度', desc: '明确核查全节点是否为 1x 计费。部分看似低价的机场在热门节点暗设 2x–5x 倍率，实际可用流量直接腰斩；1x 全节点公开标注是重要加分项。' },
+  { num: '04', title: '节点地区覆盖与用途匹配', desc: '香港与台湾适合近距低延迟检索，日本与新加坡兼顾延迟与 AI/流媒体，美国与欧洲承接美区服务与核心 AI 功能；未固定公示的地区绝不替品牌虚构。' },
+  { num: '05', title: '客户端生态与现代协议兼容', desc: '优先核验是否支持 Shadowsocks、Trojan、VLESS、Hysteria 2 等主流协议，以及能否在 Clash Verge Rev、Mihomo、Shadowrocket、sing-box 与 v2rayN 中一键导入。' },
+  { num: '06', title: '优惠码与套餐信息公开度', desc: '记录各品牌参考优惠码与适用说明；对于官网实时动态调价的档位如实标注“官网实时查看”，避免读者被过期截图或虚构标价误导。' },
+  { num: '07', title: '新手上手门槛与风控成本', desc: '机场行业普遍不提供免费试用与无理由退款。因此起步月付越友好、订阅导入越标准、同时在线设备策略越宽松的品牌，对首次尝试的新手越友好。' },
+  { num: '08', title: 'AI 工具、流媒体与多设备适配', desc: '面向 ChatGPT / Claude / Gemini 需避开香港落地并能稳定固定节点；面向 4K 流媒体看重 1x 倍率与充足月流量；多设备协同则重点看是否不限并发客户端数。' },
+];
+
+// Airport-industry editorial verdict tags (completely original, zero IJP Open wording)
+function getVerdictMeta(rank: number) {
+  if (rank === 1) return { label: '重点推荐', cls: 'top' };
+  if (rank <= 3) return { label: '优先了解', cls: 'priority' };
+  if (rank <= 6) return { label: '可对比观察', cls: 'compare' };
+  return { label: '按需选择', cls: 'ondemand' };
+}
+
+const scenarioMatrix = [
+  { tag: '日常使用', title: '日常检索、邮件与轻量办公', pick: '边缘节点 / 极连云 / 光年梯', detail: '月消耗通常在 40GB–120GB，优先选 1x 倍率与全 IPLC 架构的 ¥18–¥22 档位，日常网页首字节响应与晚高峰体验最省心。' },
+  { tag: 'AI 工具', title: 'ChatGPT、Claude、Gemini 高频对话', pick: '边缘节点 / 光年梯 / 可信云', detail: '核心在于手动固定美国、日本或新加坡落地节点，主动避开香港 IP，并在客户端关闭自动测速轮询，减少会话期间 IP 跨区跳变。' },
+  { tag: '流媒体', title: 'Netflix、YouTube 4K、Disney+ 追剧', pick: '边缘节点 / 极连云 / 光年梯 / 速界', detail: '4K 视频每小时约消耗 7–15GB 流量，优先选择全节点 1x 倍率的边缘节点或高流量档位；具体片库解锁状态以各节点实时 IP 为准。' },
+  { tag: '低预算', title: '15–20元月付或百元内轻度年付', pick: '边缘节点（8折约¥17.6）/ 快狸 / 可信云 / 极连云', detail: '使用优惠码 xk808 后边缘节点折合仅约 ¥17.6/月即享全线 IPLC 与 120GB；更低起步门槛也可对照快狸（¥15/50GB）与可信云（¥15/60GB）。' },
+  { tag: '多设备', title: '手机、电脑、平板与路由器协同', pick: '边缘节点 / 极连云 / 速界 / 大佬云', detail: '优先选择公开标注“不限同时在线设备数”的品牌，避免在电脑办公时手机后台切网触发设备数上限踢下线。' },
+  { tag: '新手入门', title: '第一次接触订阅链接与分流客户端', pick: '边缘节点 / 极连云 / 快狸 / 环球梯', detail: '坚持“先买 1 个月月付 + 规则模式分流 + 一键导入 Clash Verge Rev 或小火箭”，避开不明来源的免费公益节点。' },
+  { tag: '大流量', title: '300GB–1.2TB 重度同步与团队刚需', pick: '边缘节点 / 极连云 / 光年梯 / 速界', detail: '大流量用户可先以边缘节点作为 1x 稳定主力（支持手动重置流量），重度 500GB–1TB 可叠加对照极连云、光年梯与速界高阶档位。' },
+];
+
+const clientModules = [
+  { name: 'Clash Verge Rev', os: 'Windows / macOS / Linux', role: '桌面端主力首选', desc: '基于 Tauri 2 与 Mihomo 内核，支持一键导入机场 YAML 订阅、系统代理与服务模式 TUN 虚拟网卡，兼顾浏览器与命令行终端分流。' },
+  { name: 'Mihomo 内核', os: '跨平台 / 路由器 / 安卓', role: '现代规则引擎', desc: '原 Clash.Meta 延续内核，原生支持 VLESS、REALITY、Hysteria 2 与 SS-2022，配合 `.mrs` 规则集实现极速国内直连与精准策略组调度。' },
+  { name: 'Shadowrocket', os: 'iOS / iPadOS / Apple Silicon', role: '苹果端最普及', desc: '俗称小火箭，一次性买断、全协议覆盖。安全铁律：仅在 App Store 使用海外 Apple ID 下载，绝对不要登录手机系统 iCloud。' },
+  { name: 'sing-box', os: '全平台原生客户端', role: '新一代轻量通用核', desc: '面向进阶与开发者用户的现代代理平台，采用统一 JSON 配置与二进制规则集，内存占用低、协议跟进速度快。' },
+  { name: 'v2rayN', os: 'Windows / Linux', role: '经典多内核工具', desc: '支持 Xray-core、sing-box 与 Mihomo 自由切换，适合习惯单节点列表管理、同时混用多种订阅格式的实用派用户。' },
+];
+
+const editorialFaqs = [
+  { id: 'home-faq-1', category: '专题阅读', q: '这份 2027 机场推荐榜单应该怎么看？排名是测速跑出来的吗？', a: '不是。测速截图高度依赖测试者的城市、电信/联通/移动宽带与当时负载，极易失真。本专题基于 12 家机场公开可核验的线路架构、套餐结构、流量倍率、协议支持与设备策略做编辑归档；边缘节点、极连云、光年梯为编辑重点推荐位次，建议读者据此缩小范围后，先购买 1 个月月付在自己本地晚高峰实测。' },
+  { id: 'home-faq-2', category: '基础概念', q: '什么是机场节点？它和传统商业 VPN 软件有什么本质区别？', a: '“机场”指提供 Shadowsocks、Trojan、VLESS、Hysteria 2 等代理协议节点订阅的服务商，节点即部署在香港、日本、新加坡、美国等地的跨境转发与落地服务器。相比传统商业 VPN 绑定专属客户端且常走全局通道，机场通过标准订阅导入 Clash Verge Rev、Shadowrocket 等开源/第三方软件，可精细实现国内直连、海外走代理，在延迟与性价比上更具针对性。' },
+  { id: 'home-faq-3', category: '核心对比', q: '边缘节点适合什么人？为什么被列为第一主推？', a: '边缘节点（EdgeNova）采用全线 IPLC 专线架构，极界·标准套餐 ¥22/月含 120GB 流量且全节点 1x 倍率，不限同时在线设备数，协议覆盖 V2Ray/Trojan/Shadowsocks，参考优惠码 xk808。对于希望减少试错成本、需要晚高峰稳定办公、多终端协同且不想为高倍率操心的主力用户，它是非常均衡的第一考察对象。' },
+  { id: 'home-faq-4', category: '核心对比', q: '极连云和光年梯同为 ¥18/月起步的 IPLC 机场，两者有什么差别？', a: '核心差异在套餐梯队与协议栈：极连云（全 IPLC + 多站 BGP）强在档位极全，从 ¥18/100GB 一直覆盖到 1TB/月，且额外提供 ¥399/600GB 不限时流量包与 ¥96/年体验档；光年梯（全程物理 IPLC）则强在协议更现代（原生支持 VLESS 与 Hysteria 2），入门 ¥18/110GB 与 ¥89/年（50GB/月）性价比突出，更契合 Mihomo / sing-box 玩家。' },
+  { id: 'home-faq-5', category: '套餐决策', q: '机场月付和年付哪个好？新手可以直接买年付省钱吗？', a: '新手务必先买 1 个月月付验证。因为机场行业普遍无免费试用与无理由退款，且同一线路在不同省份运营商下体验不同。连续验证 2–4 周晚高峰确认稳定后，若月消耗温和，再转入光年梯 ¥89/年、极连云 ¥96/年或常规 8 折年付，能兼顾省钱与风控。' },
+  { id: 'home-faq-6', category: '倍率与成本', q: '机场常说的“1x 倍率”是什么意思？每 GB 成本怎么算？', a: '1x 倍率表示实际传输 1GB 数据就只扣除 1GB 套餐流量；如果是 2x 或 3x 节点，用 1GB 会扣 2GB 或 3GB。真实每 GB 成本 = 实付价格 ÷（标称流量 ÷ 常用节点倍率）。因此 1x 倍率的 ¥18/100GB（¥0.18/GB）往往比 3x 倍率的 ¥15/100GB（实际 ¥0.45/GB）更划算。' },
+  { id: 'home-faq-7', category: '线路原理', q: 'IPLC、IEPL 和 BGP 中转到底有什么区别？', a: 'IPLC 是 Layer-1 物理点对点跨境专线，IEPL 是 Layer-2 企业级以太网专线，两者都走运营商内网通道绕开公网国际拥堵出口；BGP 则是 Layer-3 多线动态路由协议，负责高效接入国内电信/联通/移动三网。现代成熟机场常采用“国内多线 BGP 入口 + IPLC/IEPL 专线过境”的融合架构。' },
+  { id: 'home-faq-8', category: '使用场景', q: '用机场访问 ChatGPT、Claude、Gemini 为什么经常打不开？', a: '最常见的原因是选了香港节点。OpenAI、Anthropic 等平台对香港 IP 存在地区限制。请在客户端规则模式下，将 AI 策略组手动固定为美国、日本或新加坡节点，并关闭自动测速跳转。' },
+  { id: 'home-faq-9', category: '客户端上手', q: '机场订阅如何导入 Clash Verge Rev？', a: '四步完成：① 在机场后台复制“Clash 订阅链接”；② 打开 Clash Verge Rev 左侧“订阅”，粘贴 URL 点击导入并激活；③ 顶部切换为“规则（Rule）”模式并选定地区节点；④ 开启“系统代理”（若需终端/Git/桌面软件走代理则安装服务模式后开启 TUN）。' },
+  { id: 'home-faq-10', category: '新手避坑', q: '新手第一次选机场最容易踩哪些坑？', a: '四大高频坑：① 贪便宜买“1元无限流量”或不明免费节点导致频繁断连与账号风控；② 未做本地月付测试就冲动买多年套餐；③ 误开全局模式导致国内网盘和系统更新瞬间耗光流量；④ 在 iPhone 设置的 iCloud 中登录他人共享 Apple ID 下载小火箭导致锁机风险。' },
+  { id: 'home-faq-11', category: '资料说明', q: '为什么 07–12 号品牌的表格里有些流量或倍率写“官网实时查看”？', a: '云界线、大佬云、环球梯、闪电鼠、榴莲云与神行加速在公开参考渠道仅固定了原价月付参考与 7 折优惠码，其具体流量档位与倍率随官网实时运营调整。本站坚持绝不编造未核实数字，统一引导至官网查看实时面板。' },
+  { id: 'home-faq-12', category: '容灾建议', q: '长期依赖跨境网络办公，只买一家机场够不够？', a: '如果断网会直接影响工作或开发进度，建议采用“1 家全 IPLC/IEPL 主力月付/年付 + 1 家一次性不限时流量包或低价月付备用”的双订阅组合，任何单侧维护时 5 秒即可切换。' },
+];
+
+const homeItemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '2026–2027机场推荐：12家主流机场公开整理榜单',
+  itemListElement: brands.map((b) => ({
+    '@type': 'ListItem',
+    position: b.rank,
+    name: `${b.name} (${b.englishName})`,
+    url: `https://2027jichangtuijian.blog/brands/${b.slug}/`,
+  })),
+};
+
+const homeFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: editorialFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+<BaseLayout
+  title="2027机场推荐排行榜｜2026–2027高速稳定机场与高性价比套餐指南"
+  description="2027机场推荐长篇专题评审页：基于公开可核验资料全面梳理边缘节点、极连云、光年梯等12家机场品牌，涵盖IPLC/IEPL/BGP线路架构、1x倍率、月付年付每GB成本与Clash/Shadowrocket实战指南。"
+  canonicalPath="/"
+  schemas={[homeItemListSchema, homeFaqSchema]}
+>
+  <!-- HERO：长篇评审专题页首屏 -->
+  <section class="editorial-hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">中文首页</a>
+        <span>›</span>
+        <span>机场推荐专题评审</span>
+      </nav>
+
+      <div class="hero-badges">
+        <span class="hero-badge-pill teal"><span class="pulse-dot"></span>数据核对：2026年12月10日</span>
+        <span class="hero-badge-pill gold">12 家机场品牌公开归档</span>
+        <span class="hero-badge-pill">不虚构实测速率 · 公开资料逐项核验</span>
+      </div>
+
+      <h1 class="editorial-h1">
+        2026–2027机场推荐：<span class="h1-accent">12家机场品牌公开整理与专题评审榜单</span>
+      </h1>
+
+      <p class="editorial-dek">
+        挑选机场订阅不必迷信无法复核的“极速跑分图”。编辑部按统一口径梳理 12 家主流机场公开档案——<strong>先看底层线路架构（IPLC / IEPL / BGP），再算月付价格与 1x 流量倍率，最后核对节点地区与 Clash / Shadowrocket 客户端兼容性</strong>，帮你在几分钟内缩小备选名单并低风险月付试水。
+      </p>
+
+      <div class="editorial-meta">
+        <span>编辑部：2027机场推荐评测组</span>
+        <span>发布：2026-12-10</span>
+        <span>最后核验更新：2026-12-10</span>
+        <span>适用周期：2026 Q4 – 2027</span>
+      </div>
+
+      <!-- 首屏独家主推卡片：仅放边缘节点（全站第一主推） -->
+      <article class="hero-pick-lead" style="max-width:980px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <BrandLogo src={top1.logo} alt={top1.logoAlt} size={58} />
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap;">
+                <span class="report-id">R-01</span>
+                <span class="verdict-tag top">★ 全站第一主推 · 重点推荐</span>
+                <span class="pill pill-teal">全线 IPLC 专线</span>
+              </div>
+              <h2 style="margin:0;font-family:var(--serif);font-size:clamp(1.38rem,2.2vw,1.68rem);color:#ffffff;">
+                {top1.name} <span style="font-size:0.92rem;color:var(--accent-gold-bright);font-weight:600;">{top1.englishName}</span>
+              </h2>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:1.65rem;font-weight:900;color:var(--accent-gold-bright);line-height:1.1;">{top1.monthlyPriceLabel}</div>
+            <span style="font-size:0.82rem;color:var(--ink-muted);">120GB/月 · 8折码折后约 ¥17.6/月</span>
+          </div>
+        </div>
+
+        <p style="margin:0 0 14px;font-size:0.97rem;color:#dce7f5;line-height:1.78;">
+          <strong>一句话定位：</strong>全线 IPLC 专线主力标杆，全节点 1x 倍率且不限同时在线设备数，原生兼容 Clash Verge Rev、Shadowrocket、Mihomo 与 sing-box，适合追求晚高峰稳定、远程办公与多端协同的用户优先验证。
+        </p>
+
+        <div class="spec-grid" style="margin:12px 0 16px;">
+          <div class="spec-cell"><span class="spec-label">线路架构</span><span class="spec-value">{top1.lineArchitecture}</span></div>
+          <div class="spec-cell"><span class="spec-label">流量倍率</span><span class="spec-value">全节点 1x 不加倍</span></div>
+          <div class="spec-cell"><span class="spec-label">支持协议</span><span class="spec-value">{top1.protocols.join(' / ')}</span></div>
+          <div class="spec-cell"><span class="spec-label">设备策略</span><span class="spec-value">{top1.deviceLimit}</span></div>
+          <div class="spec-cell"><span class="spec-label">节点亮点</span><span class="spec-value">港 / 日 / 新 / 美主流覆盖</span></div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <a href={top1.registerUrl} target="_blank" rel="nofollow noopener noreferrer" class="btn btn-amber">
+              立即前往边缘节点官网 →
+            </a>
+            <a href={`/brands/${top1.slug}/`} class="btn btn-outline btn-sm">查看 R-01 完整档案</a>
+            <a href="#matrix" class="btn btn-outline btn-sm">对比全部 12 家机场</a>
+          </div>
+          <button type="button" class="coupon-btn" data-copy-code={top1.couponCode}>
+            参考 8 折码：{top1.couponCode}（点击复制）
+          </button>
+        </div>
+        <p style="margin:12px 0 0;font-size:0.79rem;color:var(--ink-muted);">
+          选型提示：边缘节点为全站各榜单固定第一主推品牌，无免费试用，建议首次购买先以单月套餐验证本地运营商晚高峰表现。
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 吸顶锚点阅读条 -->
+  <div class="anchor-nav-bar" id="anchorNavBar">
+    <nav class="wrap anchor-nav-inner" aria-label="本页专题章节导航">
+      {anchorItems.map((item, idx) => (
+        <a href={`#${item.id}`} data-anchor-link={item.id} class={idx === 0 ? 'is-on' : ''}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+
+  <!-- 双栏长篇评审专题主体 -->
+  <div class="wrap editorial-layout">
+    <div class="editorial-main">
+
+      <!-- § 01 推荐结论 -->
+      <section class="editorial-section reveal-block" id="verdict">
+        <span class="section-eyebrow">§ 01 · EDITORIAL VERDICT</span>
+        <h2 class="section-title">2027机场推荐核心结论：三分钟看懂怎么选</h2>
+        <div class="card-ink">
+          <p style="margin:0 0 14px;font-size:1.02rem;color:#eef4fc;">
+            如果你希望直接得到一份可落地的筛选顺序，而不必在几十个模糊宣传词中反复试错，编辑部对当前 12 家公开归档机场的结论非常明确：
+          </p>
+          <ul style="margin:0 0 16px;padding-left:1.3rem;display:grid;gap:9px;color:#d6e2f0;">
+            <li><strong style="color:var(--accent-gold-bright);">优先考察全线专线主力：</strong>先看 <a href="/brands/edgenova/">边缘节点（R-01）</a>，全线 IPLC 架构 + ¥22/月 120GB + 全节点 1x 倍率 + 不限设备数，结构最干净。</li>
+            <li><strong style="color:var(--accent-teal);">追求高性价比与多档位弹性：</strong>看 <a href="/brands/jilianyun/">极连云（R-02）</a>，全 IPLC 叠加多站 BGP 中转，¥18/100GB 起步，同时覆盖 1TB 大流量与 600GB 一次性不限时备用包。</li>
+            <li><strong style="color:var(--accent-sky);">偏好物理专线与 VLESS / Hysteria 2 新协议：</strong>看 <a href="/brands/lightyear/">光年梯（R-03）</a>，¥18/110GB（1x）且提供 ¥89/年（50GB/月）轻度年付，搭配 Mihomo / sing-box 尤为顺手。</li>
+            <li><strong style="color:#f1f5f9;">有季付周期、超低门槛或特定容灾需求：</strong>可在下方 12 家总表与报告卡中按需比对 <a href="/brands/speedworld/">速界</a>、<a href="/brands/kuaili/">快狸</a>、<a href="/brands/kosing/">可信云</a> 及其余 6 家 IEPL/BGP 品牌。</li>
+          </ul>
+          <p style="margin:0;font-size:0.86rem;color:var(--ink-muted);border-top:1px solid rgba(148,179,214,0.16);padding-top:12px;">
+            编辑底线声明：任何机场在不同省份的电信、联通、移动宽带下表现都不尽相同。本站拒绝使用“全网最快”“永不失联”等夸张承诺，也不编造无法复核的单点测速速率；最稳妥的验证方式永远是先买 1 个月月付在本人晚高峰网络下实测。
+          </p>
+        </div>
+      </section>
+
+      <!-- § 02 机场推荐筛选标准 -->
+      <section class="editorial-section reveal-block" id="criteria">
+        <span class="section-eyebrow">§ 02 · REVIEW METHODOLOGY</span>
+        <h2 class="section-title">机场推荐筛选标准：我们如何整理与核对 12 家品牌</h2>
+        <p class="section-lead">
+          不同于传统商业 VPN 动辄以“国家数量”和“宣称加密算法”作为宣传卖点，中文机场订阅的真实体验取决于底层的跨境传输段落、计费倍率透明度与第三方客户端生态。以下八项是本站归档全部品牌的统一核验维度：
+        </p>
+        <div class="grid-2">
+          {criteriaList.map((c) => (
+            <div class="card">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                <span class="report-id">标准 {c.num}</span>
+                <h3 style="margin:0;font-size:1.02rem;color:#ffffff;">{c.title}</h3>
+              </div>
+              <p style="margin:0;font-size:0.89rem;color:var(--ink-muted);">{c.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- § 03 12家机场品牌对比总表 -->
+      <section class="editorial-section reveal-block" id="matrix">
+        <span class="section-eyebrow">§ 03 · 12-BRAND DATA MATRIX</span>
+        <h2 class="section-title">2026–2027机场推荐总表：12家品牌关键参数一表速览</h2>
+        <p class="section-lead">
+          涵盖排名编号、起步月付、参考月流量、年付参考、线路架构、流量倍率、常见协议与适用人群。支持关键词实时筛选、线路过滤与按价格/流量排序。
+        </p>
+        <BrandComparisonTable tableId="editorial-home-matrix" />
+      </section>
+
+      <!-- § 04 前三品牌深度对照 -->
+      <section class="editorial-section reveal-block" id="top-three">
+        <span class="section-eyebrow">§ 04 · TOP 3 DEEP DIVE</span>
+        <h2 class="section-title">前三重点推荐品牌横向拆解：边缘节点 vs 极连云 vs 光年梯</h2>
+        <p class="section-lead">
+          三家重点推荐品牌均采用 IPLC 专线架构、全节点 1x 倍率且不限同时在线设备数，但在起步流量、协议迭代与长周期产品形态上各有侧重：
+        </p>
+        <div class="table-shell">
+          <div class="table-scroll">
+            <table class="data-table" style="min-width:680px;">
+              <thead>
+                <tr>
+                  <th>核心对比维度</th>
+                  <th>R-01 边缘节点 EdgeNova</th>
+                  <th>R-02 极连云 JiLianYun</th>
+                  <th>R-03 光年梯 Lightyear</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>推荐定位</strong></td>
+                  <td><span class="verdict-tag top">第一主推 · 专线主力</span></td>
+                  <td><span class="verdict-tag priority">第二推荐 · 全档位覆盖</span></td>
+                  <td><span class="verdict-tag priority">第三推荐 · 现代协议栈</span></td>
+                </tr>
+                <tr>
+                  <td><strong>底层线路架构</strong></td>
+                  <td>全线 IPLC 专线</td>
+                  <td>全 IPLC 专线 + 多站 BGP 中转</td>
+                  <td>全程 IPLC 物理专线</td>
+                </tr>
+                <tr>
+                  <td><strong>起步月付 / 流量</strong></td>
+                  <td>¥22/月（120GB，折合 ¥0.183/GB）</td>
+                  <td>¥18/月（100GB，折合 ¥0.180/GB）</td>
+                  <td>¥18/月（110GB，折合 ¥0.164/GB）</td>
+                </tr>
+                <tr>
+                  <td><strong>协议支持</strong></td>
+                  <td>V2Ray / Trojan / Shadowsocks</td>
+                  <td>V2Ray / Trojan / Shadowsocks</td>
+                  <td>VLESS / Trojan / Hysteria 2</td>
+                </tr>
+                <tr>
+                  <td><strong>大流量与不限时</strong></td>
+                  <td>支持不限时包（官网查看实时档）</td>
+                  <td>最高 1TB/月 + 600GB 不限时（¥399）</td>
+                  <td>最高 900GB/月 + 独享私人专线</td>
+                </tr>
+                <tr>
+                  <td><strong>参考优惠码</strong></td>
+                  <td><button type="button" class="coupon-btn" data-copy-code="xk808">xk808</button></td>
+                  <td><button type="button" class="coupon-btn" data-copy-code="JLY888">JLY888</button></td>
+                  <td><button type="button" class="coupon-btn" data-copy-code="GNT80">GNT80</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- § 05 12家品牌评审报告卡 (R-01 ~ R-12) -->
+      <section class="editorial-section reveal-block" id="reports">
+        <span class="section-eyebrow">§ 05 · INDIVIDUAL BRAND REPORTS</span>
+        <h2 class="section-title">12家机场品牌逐一评审档案（R-01 至 R-12）</h2>
+        <p class="section-lead">
+          以下 12 份品牌报告卡按统一结构整理，采用机场行业专属分级标签（重点推荐 / 优先了解 / 可对比观察 / 按需选择），同时呈现优势与购买前注意点，便于按需深入核对。
+        </p>
+
+        <div style="display:grid;gap:18px;">
+          {brands.map((b) => {
+            const verdict = getVerdictMeta(b.rank);
+            return (
+              <article class={b.rank === 1 ? 'report-card is-lead' : 'report-card'} id={`report-${b.slug}`}>
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:14px;">
+                  <div style="display:flex;align-items:center;gap:12px;">
+                    <BrandLogo src={b.logo} alt={b.logoAlt} size={48} />
+                    <div>
+                      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px;">
+                        <span class="report-id">档案 R-{String(b.rank).padStart(2, '0')}</span>
+                        <span class={`verdict-tag ${verdict.cls}`}>{verdict.label}</span>
+                        <span class="pill pill-teal">{b.lineArchitecture}</span>
+                      </div>
+                      <h3 style="margin:0;font-family:var(--serif);font-size:1.28rem;color:#ffffff;">
+                        <a href={`/brands/${b.slug}/`} style="color:inherit;">{b.name}（{b.englishName}）</a>
+                      </h3>
+                    </div>
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                    <button type="button" class="coupon-btn" data-copy-code={b.couponCode}>码：{b.couponCode}</button>
+                    <a href={`/brands/${b.slug}/`} class="btn btn-outline btn-sm">独立档案页</a>
+                    {b.registerUrl ? (
+                      <a href={b.registerUrl} target="_blank" rel="noopener noreferrer" class={b.rank === 1 ? 'btn btn-amber btn-sm' : 'btn btn-primary btn-sm'}>
+                        官网入口 →
+                      </a>
+                    ) : (
+                      <span class="pill" style="padding:6px 10px;">入口核验中</span>
+                    )}
+                  </div>
+                </div>
+
+                <p style="margin:0 0 12px;font-size:0.93rem;">
+                  <strong style="color:var(--accent-gold-bright);">最适合什么人：</strong>{b.useCases.join(' · ')}
+                </p>
+
+                <div class="spec-grid">
+                  <div class="spec-cell"><span class="spec-label">线路简述</span><span class="spec-value">{b.lineArchitecture}</span></div>
+                  <div class="spec-cell"><span class="spec-label">月付 / 流量</span><span class="spec-value">{b.monthlyPriceLabel} · {b.monthlyTrafficLabel}</span></div>
+                  <div class="spec-cell"><span class="spec-label">流量倍率</span><span class="spec-value">{b.multiplier}</span></div>
+                  <div class="spec-cell"><span class="spec-label">协议 / 设备</span><span class="spec-value">{b.protocols.join(' / ')} · {b.deviceLimit}</span></div>
+                </div>
+
+                <div class="grid-2" style="margin-top:12px;gap:14px;">
+                  <div style="background:rgba(45,212,191,0.06);border:1px solid rgba(45,212,191,0.18);border-radius:10px;padding:12px 14px;">
+                    <strong style="display:block;font-size:0.84rem;color:var(--accent-teal);margin-bottom:6px;">主要优势</strong>
+                    <ul style="margin:0;padding-left:0;list-style:none;font-size:0.86rem;display:grid;gap:4px;">
+                      {b.pros.slice(0, 2).map((p) => <li>✓ {p}</li>)}
+                    </ul>
+                  </div>
+                  <div style="background:rgba(224,122,63,0.07);border:1px solid rgba(224,122,63,0.2);border-radius:10px;padding:12px 14px;">
+                    <strong style="display:block;font-size:0.84rem;color:#f3a374;margin-bottom:6px;">选购注意点</strong>
+                    <ul style="margin:0;padding-left:0;list-style:none;font-size:0.86rem;display:grid;gap:4px;">
+                      {b.cons.slice(0, 2).map((c) => <li>• {c}</li>)}
+                    </ul>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <!-- § 06 机场线路知识 -->
+      <section class="editorial-section reveal-block" id="lines">
+        <span class="section-eyebrow">§ 06 · CROSS-BORDER LINE ARCHITECTURE</span>
+        <h2 class="section-title">机场线路知识：IPLC、IEPL、BGP 中转与 CN2 GIA 怎么理解</h2>
+        <p class="section-lead">
+          判断一家机场的底盘，本质上是看“国内到境外的过境段”走的是运营商内网专线，还是公网国际骨干出口。看懂下面这张四层架构图，即可过滤掉绝大多数营销话术：
+        </p>
+
+        <img
+          src="/images/illustrations/dark-lines-diagram.svg"
+          alt="IPLC、IEPL、BGP与CN2 GIA四层跨境专线暗色架构图"
+          width="920"
+          height="340"
+          style="width:100%;border-radius:16px;margin-bottom:18px;"
+          loading="lazy"
+        />
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin:0 0 8px;color:var(--accent-gold-bright);font-size:1.05rem;">IPLC 国际专线（Layer-1 物理通道）</h3>
+            <p style="margin:0;font-size:0.9rem;">端到端物理点对点跨境电路，数据不经过拥堵的公网国际出口，延迟抖动极低。采购带宽成本最高，常用于 <a href="/iplc-airports/">全 IPLC 主力机场</a>（如边缘节点、极连云、光年梯）。</p>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 8px;color:var(--accent-teal);font-size:1.05rem;">IEPL 以太网专线（Layer-2 内网专线）</h3>
+            <p style="margin:0;font-size:0.9rem;">基于运营商二层以太网的跨境内网专线，兼顾抗晚高峰丢包与多入口弹性扩容，价格区间更亲民，是目前 <a href="/iepl-airports/">IEPL 专线机场</a> 的主流方案。</p>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 8px;color:var(--accent-sky);font-size:1.05rem;">BGP 多线中转（Layer-3 自治路由）</h3>
+            <p style="margin:0;font-size:0.9rem;">BGP 并非物理光缆，而是让电信、联通、移动用户都能就近高速接入国内入口机房的动态路由技术。后端既可走公网出口，也可对接专线备份（见 <a href="/bgp-airports/">BGP 机场榜</a>）。</p>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 8px;color:#f3a374;font-size:1.05rem;">CN2 GIA 与“专线 vs 普通中转”核心差异</h3>
+            <p style="margin:0;font-size:0.9rem;">CN2 GIA（AS4809）是电信高优先级精品公网出口，晚高峰明显好于普通 163 骨干网，但仍属公网范畴；专线与普通公网中转的最大差别在于是否受公网国际出口拥堵波及。详见 <a href="/node-lines/">完整线路知识库 →</a></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- § 07 套餐价格与倍率说明 -->
+      <section class="editorial-section reveal-block" id="plans">
+        <span class="section-eyebrow">§ 07 · PLANS, MULTIPLIER &amp; COST PER GB</span>
+        <h2 class="section-title">套餐价格与倍率说明：月付、年付、1x 倍率与每 GB 成本</h2>
+        <div class="grid-2" style="margin-bottom:20px;">
+          <div class="card">
+            <h3 style="margin:0 0 8px;color:#ffffff;font-size:1.03rem;">月付 vs 年付：风控优先于单价</h3>
+            <p style="margin:0;font-size:0.9rem;">首次接触新品牌一律建议先买月付（¥15–¥25），验证本地三网晚高峰满意后再考虑年付。轻度刚需（月用 ≤ 60GB）可重点留意光年梯 ¥89/年与极连云/可信云 ¥96/年。</p>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 8px;color:#ffffff;font-size:1.03rem;">1x 倍率与每 GB 真实成本公式</h3>
+            <p style="margin:0;font-size:0.9rem;">真实单价 = 实付价 ÷（标称流量 ÷ 节点倍率）。1x 节点 1GB 扣 1GB；若某品牌主力节点设 3x 倍率，实际可用流量仅剩三分之一。一次性不限时包则最适合低频查询与第二条防失联备用。</p>
+          </div>
+        </div>
+        <PlanExplorer />
+      </section>
+
+      <!-- § 08 按场景选机场 -->
+      <section class="editorial-section reveal-block" id="scenarios">
+        <span class="section-eyebrow">§ 08 · SCENARIO BUYING MATRIX</span>
+        <h2 class="section-title">按使用场景选机场：七类典型需求直接对号入座</h2>
+        <p class="section-lead">
+          不用纠结复杂术语，直接按你最核心的使用场景查找对应的选型逻辑与优先考察品牌：
+        </p>
+        <div class="grid-2">
+          {scenarioMatrix.map((s) => (
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                <span class="pill pill-amber">{s.tag}</span>
+                <span style="font-size:0.8rem;color:var(--accent-teal);font-weight:700;">优先看：{s.pick}</span>
+              </div>
+              <h3 style="margin:0 0 8px;font-size:1.05rem;color:#ffffff;">{s.title}</h3>
+              <p style="margin:0;font-size:0.89rem;color:var(--ink-muted);">{s.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- § 09 机场客户端模块 -->
+      <section class="editorial-section reveal-block" id="clients">
+        <span class="section-eyebrow">§ 09 · CLIENT ECOSYSTEM</span>
+        <h2 class="section-title">主流机场客户端与订阅导入指引</h2>
+        <p class="section-lead">
+          2026–2027 年已全面转向 Mihomo 与 sing-box 现代内核生态。选对客户端才能完整兼容 VLESS、REALITY 与 Hysteria 2 协议并避免 DNS 泄漏：
+        </p>
+        <div class="grid-3" style="margin-bottom:16px;">
+          {clientModules.map((c) => (
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+                <strong style="color:#ffffff;font-size:1.02rem;">{c.name}</strong>
+                <span class="pill pill-sky">{c.role}</span>
+              </div>
+              <div style="font-size:0.78rem;color:var(--accent-gold);margin-bottom:8px;">支持：{c.os}</div>
+              <p style="margin:0;font-size:0.87rem;color:var(--ink-muted);">{c.desc}</p>
+            </div>
+          ))}
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="/tutorials/" class="btn btn-primary btn-sm">查看四步订阅导入教程 →</a>
+          <a href="/articles/27-clash-verge-rev-tutorial/" class="btn btn-outline btn-sm">Clash Verge Rev 完整长文</a>
+          <a href="/articles/28-shadowrocket-tutorial/" class="btn btn-outline btn-sm">Shadowrocket iOS 教程</a>
+          <a href="/troubleshooting/" class="btn btn-outline btn-sm">连接失败 / 高延迟排查</a>
+        </div>
+      </section>
+
+      <!-- § 10 精选深度专题文章 -->
+      <section class="editorial-section reveal-block" id="deep-reads">
+        <span class="section-eyebrow">§ 10 · EDITORIAL ARCHIVE</span>
+        <h2 class="section-title">编辑部深度专题文章（精选 6 篇 / 全库 36 篇）</h2>
+        <div class="grid-2">
+          {spotlightArticles.map((art) => (
+            <a href={`/articles/${art.id}/`} class="card" style="display:block;color:inherit;">
+              <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+                <span class="pill pill-teal">{art.data.category}</span>
+                {art.data.isPillar && <span class="pill pill-amber">4500+ 支柱长文</span>}
+              </div>
+              <h3 style="margin:0 0 8px;font-size:1.03rem;color:#ffffff;line-height:1.42;">{art.data.title}</h3>
+              <p style="margin:0;font-size:0.86rem;color:var(--ink-muted);line-height:1.6;">{art.data.summary}</p>
+            </a>
+          ))}
+        </div>
+        <div style="margin-top:16px;">
+          <a href="/knowledge/" class="btn btn-outline btn-sm">浏览全部 36 篇原创深度文章 →</a>
+        </div>
+      </section>
+
+      <!-- § 11 FAQ 专题问答 -->
+      <section class="editorial-section reveal-block" id="faq">
+        <span class="section-eyebrow">§ 11 · FREQUENTLY ASKED QUESTIONS</span>
+        <h2 class="section-title">机场推荐高频问题 FAQ（12 题精选）</h2>
+        <p class="section-lead">
+          汇总读者在阅读榜单、比较套餐与首次导入 Clash / 小火箭订阅时最常遇到的 12 个关键疑问，点击即可展开直接结论。
+        </p>
+        <FaqAccordion items={editorialFaqs} />
+        <div style="margin-top:16px;">
+          <a href="/faq/" class="btn btn-outline btn-sm">打开完整 50 题 FAQ 知识库 →</a>
+        </div>
+      </section>
+
+      <!-- § 12 专题总结与更新记录 -->
+      <section class="editorial-section reveal-block" id="conclusion">
+        <span class="section-eyebrow">§ 12 · SUMMARY &amp; CHANGELOG</span>
+        <h2 class="section-title">专题总结与核验记录</h2>
+        <div class="card-warm">
+          <p style="margin:0 0 12px;font-size:0.98rem;">
+            2026–2027 年选购机场的核心逻辑可以归结为三句话：<strong>先定架构</strong>（晚高峰刚需看 IPLC/IEPL，低预算与三网兼容看 BGP+专线）、<strong>算清倍率与单价</strong>（优先全节点 1x，按真实月流量选档）、<strong>严守月付试水纪律</strong>（用 1 个月实测验证本地电信/联通/移动宽带表现，并视刚需程度搭配一条备用订阅）。
+          </p>
+          <p style="margin:0 0 14px;font-size:0.9rem;color:var(--ink-muted);">
+            若你希望快速开始，可优先从 <a href="/brands/edgenova/">边缘节点</a>、<a href="/brands/jilianyun/">极连云</a> 与 <a href="/brands/lightyear/">光年梯</a> 三家重点推荐品牌中按预算与协议偏好择一月付验证。
+          </p>
+          <div style="border-top:1px dashed var(--border-strong);padding-top:12px;font-size:0.84rem;color:var(--ink-muted);">
+            <strong>最近更新记录（{updates[0].date} · {updates[0].version}）：</strong>{updates[0].title}。
+            如发现价格或优惠码变更，欢迎前往 <a href="/contact/">内容纠错页</a> 反馈。
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 桌面端右侧粘性评审边栏 -->
+    <aside class="editorial-sidebar" aria-label="专题侧边栏">
+      <div class="card-warm" style="padding:20px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <span class="verdict-tag top">编辑第一主推</span>
+          <span class="report-id">R-01</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <BrandLogo src={top1.logo} alt={top1.logoAlt} size={42} />
+          <div>
+            <strong style="display:block;color:#ffffff;font-size:1.05rem;">{top1.name}</strong>
+            <span style="font-size:0.78rem;color:var(--accent-gold-bright);">{top1.monthlyPriceLabel} · 120GB · 1x</span>
+          </div>
+        </div>
+        <p style="margin:0 0 12px;font-size:0.83rem;color:var(--ink-muted);">
+          全线 IPLC 专线 · 不限同时在线设备数 · 支持 Clash / Shadowrocket / sing-box。
+        </p>
+        <div style="display:grid;gap:8px;">
+          <a href={top1.registerUrl} target="_blank" rel="nofollow noopener noreferrer" class="btn btn-amber btn-sm">
+            前往边缘节点官网 →
+          </a>
+          <button type="button" class="coupon-btn" data-copy-code={top1.couponCode} style="justify-content:center;">
+            复制 8 折码：{top1.couponCode}
+          </button>
+          <a href={`/brands/${top1.slug}/`} class="btn btn-outline btn-sm">查看完整 R-01 档案</a>
+        </div>
+      </div>
+
+      <div class="toc-box">
+        <h3>本页专题章节速跳</h3>
+        <ul class="toc-list">
+          {anchorItems.map((item, idx) => (
+            <li>
+              <a href={`#${item.id}`}>§ {String(idx + 1).padStart(2, '0')} · {item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="toc-box">
+        <h3>常用筛选与专题工具</h3>
+        <div style="display:grid;gap:8px;">
+          <a href="/plans/" class="btn btn-outline btn-sm" style="justify-content:flex-start;">套餐每 GB 成本筛选器 →</a>
+          <a href="/comparison/" class="btn btn-outline btn-sm" style="justify-content:flex-start;">12 家机场横向总表 →</a>
+          <a href="/iplc-airports/" class="btn btn-outline btn-sm" style="justify-content:flex-start;">IPLC 专线机场专题 →</a>
+          <a href="/cheap-airports/" class="btn btn-outline btn-sm" style="justify-content:flex-start;">¥15–¥18 低预算专题 →</a>
+          <a href="/faq/" class="btn btn-outline btn-sm" style="justify-content:flex-start;">50 题 FAQ 知识库 →</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script is:inline>
+    // Active section highlight for sticky anchor navigation bar
+    if ('IntersectionObserver' in window) {
+      const links = document.querySelectorAll('[data-anchor-link]');
+      const sections = Array.from(links)
+        .map((a) => document.getElementById(a.getAttribute('data-anchor-link')))
+        .filter(Boolean);
+
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              links.forEach((a) => {
+                a.classList.toggle('is-on', a.getAttribute('data-anchor-link') === id);
+              });
+            }
+          });
+        },
+        { rootMargin: '-20% 0px -65% 0px', threshold: 0 }
+      );
+      sections.forEach((s) => obs.observe(s));
+    }
+  </script>
+</BaseLayout>

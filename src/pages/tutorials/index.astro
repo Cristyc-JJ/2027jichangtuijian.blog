@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import faqs from '../../data/faqs.json';
+
+const tutorialFaqs = faqs.filter((f) => ['Clash客户端', 'iOS客户端', 'Windows客户端'].includes(f.category)).slice(0, 8);
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: '机场订阅导入与分流配置通用四步教程',
+  description: '适用于 Clash Verge Rev、Shadowrocket、Mihomo 与 sing-box 的机场订阅获取、导入、规则模式开启与连通性验证步骤。',
+  step: [
+    { '@type': 'HowToStep', name: '第一步：复制个人订阅链接', text: '登录已购买套餐的机场官网后台，在仪表盘点击“一键订阅”或复制 Clash/通用订阅 HTTPS 链接。' },
+    { '@type': 'HowToStep', name: '第二步：导入客户端配置文件', text: '在 Clash Verge Rev 订阅页粘贴链接并点击导入；在 Shadowrocket 右上角点击加号选择类型 Subscribe 粘贴 URL 保存。' },
+    { '@type': 'HowToStep', name: '第三步：选择规则模式与合适节点', text: '将代理模式设为规则（Rule / 配置），日常浏览选香港/日本/新加坡低延迟节点，使用 AI 工具请手动固定美国/日本/新加坡节点。' },
+    { '@type': 'HowToStep', name: '第四步：开启系统代理或 TUN 并验证', text: '启用系统代理（终端或桌面应用需代理时开启 TUN 模式），打开海外网页验证连通性与国内直连是否正常。' },
+  ],
+};
+---
+<BaseLayout
+  title="机场订阅导入教程｜Clash Verge Rev与iPhone小火箭配置步骤 | 2027机场推荐"
+  description="零基础机场订阅导入教程：分步演示Clash Verge Rev、Shadowrocket（小火箭）、Mihomo与sing-box的订阅导入、规则分流与常见报错处理。"
+  canonicalPath="/tutorials/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '订阅导入教程', url: '/tutorials/' },
+  ]}
+  schemas={[howToSchema]}
+>
+  <section class="section">
+    <div class="wrap">
+      <nav class="breadcrumb"><a href="/">首页</a><span>/</span><span>机场订阅导入教程</span></nav>
+      <span class="section-eyebrow">STEP-BY-STEP TUTORIALS</span>
+      <h1 class="section-title">机场订阅导入与配置教程（桌面端 &amp; 移动端通用四步）</h1>
+      <p class="section-lead">
+        不管你购买的是边缘节点、极连云、光年梯还是其他支持标准订阅的机场，整个上手流程都只需四个步骤，全程 3 分钟内即可完成。
+      </p>
+
+      <div class="grid-2" style="margin-bottom:32px;">
+        <div class="card">
+          <span class="pill pill-teal" style="margin-bottom:8px;">STEP 01</span>
+          <h2 style="margin:0 0 8px;font-size:1.18rem;color:var(--ink-primary);">获取个人专属订阅链接</h2>
+          <p style="margin:0;font-size:0.93rem;">在机场官网注册并开通月付套餐后，进入用户仪表盘，点击“一键订阅 → 复制订阅地址”。注意切勿将订阅链接发送给陌生人或在公开论坛截图。</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-teal" style="margin-bottom:8px;">STEP 02</span>
+          <h2 style="margin:0 0 8px;font-size:1.18rem;color:var(--ink-primary);">导入 Clash Verge Rev 或小火箭</h2>
+          <p style="margin:0;font-size:0.93rem;">桌面端打开 Clash Verge Rev → 左侧“订阅” → 粘贴链接点击导入并选中该配置；iPhone 打开 Shadowrocket → 右上角“+” → 类型选 Subscribe → 粘贴 URL 点击完成。</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-teal" style="margin-bottom:8px;">STEP 03</span>
+          <h2 style="margin:0 0 8px;font-size:1.18rem;color:var(--ink-primary);">切换为规则模式并选定节点</h2>
+          <p style="margin:0;font-size:0.93rem;">务必确保处于“规则模式（Rule）”或小火箭“配置（Config）”模式，让国内网站直连不耗流量。使用 ChatGPT/Claude/Gemini 时，请手动切到美国、日本或新加坡节点。</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-teal" style="margin-bottom:8px;">STEP 04</span>
+          <h2 style="margin:0 0 8px;font-size:1.18rem;color:var(--ink-primary);">开启开关并核验分流效果</h2>
+          <p style="margin:0;font-size:0.93rem;">打开系统代理（或安装服务模式后开启 TUN 模式），先访问国内常用网站确认速度正常，再打开目标海外网站或 AI 页面确认代理已生效。</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:32px;">
+        <h2 style="margin:0 0 12px;font-family:var(--serif);color:var(--ink-primary);">深度客户端图文专题文章</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="/articles/27-clash-verge-rev-tutorial/" class="btn btn-primary btn-sm">Clash Verge Rev 完整配置教程</a>
+          <a href="/articles/28-shadowrocket-tutorial/" class="btn btn-outline btn-sm">Shadowrocket（小火箭）iOS 教程</a>
+          <a href="/articles/29-mihomo-rules-guide/" class="btn btn-outline btn-sm">Mihomo 节点与分流规则指南</a>
+          <a href="/articles/30-airport-troubleshooting-guide/" class="btn btn-outline btn-sm">连接失败、高延迟与订阅报错排查</a>
+        </div>
+      </div>
+
+      <h2 class="section-title" style="font-size:1.5rem;">客户端配置高频问题</h2>
+      <FaqAccordion items={tutorialFaqs} />
+    </div>
+  </section>
+</BaseLayout>

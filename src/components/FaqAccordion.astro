@@ -1,0 +1,28 @@
+---
+export interface FaqItem {
+  id: string;
+  category: string;
+  q: string;
+  a: string;
+}
+
+interface Props {
+  items: FaqItem[];
+}
+const { items } = Astro.props;
+---
+<div class="faq-list">
+  {items.map((item) => (
+    <details class="faq-item" id={item.id}>
+      <summary>
+        <span>
+          <span class="pill pill-teal" style="margin-right:8px;font-size:0.74rem;">{item.category}</span>
+          {item.q}
+        </span>
+      </summary>
+      <div class="faq-answer">
+        <p style="margin:0;">{item.a}</p>
+      </div>
+    </details>
+  ))}
+</div>

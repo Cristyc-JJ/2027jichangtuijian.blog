@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" fill="none" role="img" aria-label="机场品牌独立档案与评测封面">
+  <rect width="800" height="360" rx="24" fill="#f7f9f7" stroke="#dbe5e2" stroke-width="1.5"/>
+  <rect x="44" y="44" width="712" height="272" rx="18" fill="#ffffff" stroke="#dbe5e2"/>
+  <path d="M44 106H756" stroke="#eef4f2" stroke-width="1.5"/>
+  <circle cx="76" cy="75" r="8" fill="#0f766e"/><circle cx="102" cy="75" r="8" fill="#0284c7"/><circle cx="128" cy="75" r="8" fill="#c67d1b"/>
+  <text x="156" y="80" fill="#5c707c" font-size="13" font-weight="700">2027JICHANGTUIJIAN.BLOG · BRAND DOSSIER</text>
+  <text x="72" y="168" fill="#102430" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="28" font-weight="900">机场品牌独立档案与多维评测</text>
+  <text x="72" y="204" fill="#5c707c" font-size="15">核验线路架构 · 月付/年付套餐 · 流量倍率 · 支持协议 · 客户端与优惠码</text>
+  <rect x="72" y="236" width="142" height="44" rx="10" fill="#eef4f2"/><text x="143" y="263" text-anchor="middle" fill="#0f766e" font-size="13" font-weight="700">12 家独立档案</text>
+  <rect x="230" y="236" width="142" height="44" rx="10" fill="#fdf8ee"/><text x="301" y="263" text-anchor="middle" fill="#925a10" font-size="13" font-weight="700">优惠码一键复制</text>
+  <rect x="388" y="236" width="166" height="44" rx="10" fill="#e0f2fe"/><text x="471" y="263" text-anchor="middle" fill="#0369a1" font-size="13" font-weight="700">不伪造测速与好评</text>
+</svg>

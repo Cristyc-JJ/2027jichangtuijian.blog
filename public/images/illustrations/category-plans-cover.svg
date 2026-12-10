@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" fill="none" role="img" aria-label="2027机场套餐价格与每GB成本计算封面">
+  <rect width="800" height="360" rx="24" fill="#fdf8ee" stroke="#e9cfa0" stroke-width="1.5"/>
+  <text x="48" y="76" fill="#925a10" font-size="13" font-weight="800" letter-spacing="1">PLANS &amp; COST PER GB CALCULATOR</text>
+  <text x="48" y="122" fill="#102430" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="30" font-weight="900">机场套餐价格与每 GB 成本分析</text>
+  <text x="48" y="156" fill="#5c707c" font-size="15">覆盖月付 · 季付 · 半年付 · 年付 · 一次性不限时流量包，透明折算单价</text>
+  <rect x="48" y="196" width="160" height="114" rx="16" fill="#ffffff" stroke="#e9cfa0"/>
+  <text x="68" y="230" fill="#5c707c" font-size="12">低预算月付</text>
+  <text x="68" y="264" fill="#0f766e" font-size="24" font-weight="900">¥15 起</text>
+  <text x="68" y="290" fill="#5c707c" font-size="11.5">50GB–60GB 轻度入门</text>
+  <rect x="228" y="196" width="176" height="114" rx="16" fill="#102430"/>
+  <text x="248" y="230" fill="#a7c4cf" font-size="12">主流专线月付</text>
+  <text x="248" y="264" fill="#f6c453" font-size="24" font-weight="900">¥18–¥25</text>
+  <text x="248" y="290" fill="#dceaf0" font-size="11.5">100GB–150GB · 1x 倍率</text>
+  <rect x="424" y="196" width="160" height="114" rx="16" fill="#ffffff" stroke="#dbe5e2"/>
+  <text x="444" y="230" fill="#5c707c" font-size="12">限时小流量年付</text>
+  <text x="444" y="264" fill="#0284c7" font-size="24" font-weight="900">¥89–¥96</text>
+  <text x="444" y="290" fill="#5c707c" font-size="11.5">折合月均约 ¥7.4–¥8</text>
+  <rect x="604" y="196" width="148" height="114" rx="16" fill="#ffffff" stroke="#dbe5e2"/>
+  <text x="624" y="230" fill="#5c707c" font-size="12">一次性不限时</text>
+  <text x="624" y="264" fill="#c67d1b" font-size="22" font-weight="900">备用优选</text>
+  <text x="624" y="290" fill="#5c707c" font-size="11.5">不按月清零流量</text>
+</svg>

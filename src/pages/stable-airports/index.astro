@@ -1,0 +1,24 @@
+---
+import RankingTopicPage from '../../components/RankingTopicPage.astro';
+---
+<RankingTopicPage
+  title="2027稳定机场推荐｜IPLC与双入口IEPL晚高峰稳定架构名单 | 2027机场推荐"
+  description="面向晚高峰办公、远程开发与AI高频使用的2027稳定机场推荐，重点梳理全线IPLC、全程物理IPLC与双入口容灾IEPL专线架构品牌。"
+  canonicalPath="/stable-airports/"
+  eyebrow="稳定专线专题"
+  h1="2027稳定机场推荐：聚焦 IPLC 专线与多入口容灾架构"
+  lead="任何机场都无法承诺永不波动，但从网络底层架构来看，全线 IPLC、多站 BGP 配合专线以及双入口冗余 IEPL 能够显著降低 20:00–23:30 公网国际出口拥堵带来的丢包与断连风险。"
+  criteriaNote="本专题按“是否采用全线 IPLC、企业级 IEPL 或双入口/多线冗余架构”筛选，不虚构任何在线率百分比。"
+  selectedSlugs={['edgenova', 'jilianyun', 'lightyear', 'speedworld', 'shandianshu', 'dalaoyun']}
+  guidePoints={[
+    { title: '避开纯公网国际出口', desc: 'IPLC 与 IEPL 通过运营商内网通道过境，绕开晚高峰最拥挤的公网国际互联段。' },
+    { title: '关注入口冗余能力', desc: '双入口或多地 BGP 入口在单一机房维护时可及时切线，减少业务中断。' },
+    { title: '搭配第二条备用订阅', desc: '真正的“高稳定方案”永远是主力专线 + 轻量备用（如不限时流量包）的双保险组合。' },
+  ]}
+  relatedLinks={[
+    { href: '/iplc-airports/', label: 'IPLC 专线机场榜' },
+    { href: '/iepl-airports/', label: 'IEPL 专线机场榜' },
+    { href: '/node-lines/', label: '深入理解专线与中转区别' },
+    { href: '/troubleshooting/', label: '晚高峰延迟排查指南' },
+  ]}
+/>

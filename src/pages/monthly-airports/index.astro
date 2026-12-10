@@ -1,0 +1,24 @@
+---
+import RankingTopicPage from '../../components/RankingTopicPage.astro';
+import brands from '../../data/brands.json';
+---
+<RankingTopicPage
+  title="2027月付机场推荐｜先月付低风险测试的12家机场月付对比 | 2027机场推荐"
+  description="2027月付机场推荐整理支持灵活按月订阅的12家机场品牌，对比¥15–¥25起步月付价、参考优惠码与适用人群，帮助新手低成本实测晚高峰。"
+  canonicalPath="/monthly-airports/"
+  eyebrow="灵活月付推荐"
+  h1="2027月付机场推荐：零长周期套牢风险的按月订阅精选"
+  lead="由于机场行业普遍不提供无理由退款，且每个人的宽带运营商（电信/联通/移动）不同，按月付费永远是第一次体验一家新机场最稳妥的策略。本页收录的 12 家品牌均支持月付起步。"
+  criteriaNote="重点按月付起步门槛、优惠码首月折扣与流量透明度展示，建议单月验证满意后再考虑续费。"
+  selectedSlugs={brands.map((b) => b.slug)}
+  guidePoints={[
+    { title: '用单月验证本地三网路由', desc: '连续测试 7 天晚高峰（20:00–23:30）的 AI 对话、网页首字节与视频起播，远比看别人截图可靠。' },
+    { title: '灵活切换应对需求变化', desc: '出差、短期项目或临时大流量需求时，月付套餐可随时按需升档或停续。' },
+    { title: '结合优惠码降低试水价', desc: '边缘节点 xk808（8折）、光年梯 GNT80（8折）、云界线 yjx888（7折）等均可在月付时尝试核验。' },
+  ]}
+  relatedLinks={[
+    { href: '/annual-airports/', label: '年付机场推荐榜' },
+    { href: '/plans/', label: '月付/年付成本对比中心' },
+    { href: '/cheap-airports/', label: '15–18元低预算榜' },
+  ]}
+/>

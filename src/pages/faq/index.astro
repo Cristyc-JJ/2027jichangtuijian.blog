@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import faqs from '../../data/faqs.json';
+
+const categories = [
+  '全部',
+  '机场基础知识',
+  '机场推荐',
+  '机场套餐',
+  '机场线路',
+  '节点地区',
+  '流量倍率',
+  'Clash客户端',
+  'iOS客户端',
+  'Windows客户端',
+  '故障排查',
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+<BaseLayout
+  title="2027机场常见问题 FAQ 知识库（50题全集）｜线路、套餐、倍率与客户端 | 2027机场推荐"
+  description="完整收录50个机场推荐高频问题，覆盖机场基础知识、选购推荐、月付年付套餐、IPLC/IEPL/BGP线路、节点地区、流量倍率、Clash/iOS/Windows客户端与故障排查。"
+  canonicalPath="/faq/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: 'FAQ 知识库（50题）', url: '/faq/' },
+  ]}
+  schemas={[faqSchema]}
+>
+  <section class="section">
+    <div class="wrap">
+      <nav class="breadcrumb"><a href="/">首页</a><span>/</span><span>FAQ 知识库（50题）</span></nav>
+      <span class="section-eyebrow">FAQ KNOWLEDGE BASE · 50 QUESTIONS</span>
+      <h1 class="section-title">2027机场推荐常见问题 FAQ 知识库（首批 50 题）</h1>
+      <p class="section-lead">
+        按 10 大主题分类整理，支持关键词即时过滤与分类切换，点击问题即可展开查看直接解答。
+      </p>
+
+      <div class="filter-bar" id="faqFilterBar">
+        <input type="search" id="faqSearchInput" class="filter-input" placeholder="输入关键词过滤 50 题（如 IPLC、倍率、小火箭、年付、DNS）…" aria-label="搜索 FAQ" />
+        <select id="faqCatSelect" class="filter-select" aria-label="按分类筛选 FAQ">
+          {categories.map((cat) => (
+            <option value={cat}>{cat === '全部' ? '全部分类（50题）' : cat}</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="faq-list" id="faqFullList">
+        {faqs.map((item, idx) => (
+          <details
+            class="faq-item"
+            id={item.id}
+            data-faq-cat={item.category}
+            data-faq-text={`${item.category} ${item.q} ${item.a}`.toLowerCase()}
+          >
+            <summary>
+              <span>
+                <span class="pill pill-teal" style="margin-right:8px;font-size:0.74rem;">
+                  {String(idx + 1).padStart(2, '0')} · {item.category}
+                </span>
+                {item.q}
+              </span>
+            </summary>
+            <div class="faq-answer">
+              <p style="margin:0;">{item.a}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    const searchInput = document.getElementById('faqSearchInput');
+    const catSelect = document.getElementById('faqCatSelect');
+    const faqList = document.getElementById('faqFullList');
+
+    function filterFaqs() {
+      if (!faqList) return;
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      const cat = catSelect?.value || '全部';
+      faqList.querySelectorAll('.faq-item').forEach((el) => {
+        const matchCat = cat === '全部' || el.getAttribute('data-faq-cat') === cat;
+        const matchText = !q || (el.getAttribute('data-faq-text') || '').includes(q);
+        el.style.display = matchCat && matchText ? '' : 'none';
+      });
+    }
+
+    searchInput?.addEventListener('input', filterFaqs);
+    catSelect?.addEventListener('change', filterFaqs);
+  </script>
+</BaseLayout>

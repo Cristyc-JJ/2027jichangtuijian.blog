@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandComparisonTable from '../../components/BrandComparisonTable.astro';
+---
+<BaseLayout
+  title="2027机场品牌横向对比｜12家机场线路、倍率、协议与优惠码总表 | 2027机场推荐"
+  description="一表横向对比边缘节点、极连云、光年梯、速界、快狸、可信云等12家机场品牌的IPLC/IEPL/BGP线路、起步月付、流量倍率、支持协议与优惠码。"
+  canonicalPath="/comparison/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '机场品牌对比', url: '/comparison/' },
+  ]}
+>
+  <section class="section">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>12家机场品牌横向对比</span>
+      </nav>
+
+      <span class="section-eyebrow">HEAD-TO-HEAD MATRIX</span>
+      <h1 class="section-title">2026–2027机场品牌全面横向对比（12家实录）</h1>
+      <p class="section-lead">
+        通过下方交互筛选器，可同时按线路架构（IPLC / IEPL / BGP）、价格或流量排序快速缩小备选名单，并直接复制各品牌参考优惠码。
+      </p>
+
+      <BrandComparisonTable tableId="comparison-page-matrix" />
+
+      <div class="card" style="margin-top:32px;">
+        <h2 style="margin:0 0 12px;font-family:var(--serif);color:var(--ink-primary);">对比阅读提示</h2>
+        <ul style="margin:0;padding-left:1.25rem;">
+          <li>标明“官网查看实时档位”的字段表示该品牌当前在公开渠道实行动态套餐调整，本站不编造未核实数字。</li>
+          <li>边缘节点（#1）、极连云（#2）、光年梯（#3）为本站重点推荐品牌，三者均公示为全节点 1x 倍率且不限同时在线设备数。</li>
+          <li>榴莲云严格保留原始 HTTP 注册入口（已验证 HTTPS 可访问但未擅自篡改原始链接），建议所有机场注册均采用独立邮箱与随机强密码。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

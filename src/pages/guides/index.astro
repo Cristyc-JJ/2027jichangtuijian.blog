@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const scenarios = [
+  { title: '新手第一次买机场怎么选？', focus: '低试错 + 一键订阅 + 1x倍率', advice: '建议直接从支持月付、1x 倍率且客户端教程完善的主流品牌起步，例如边缘节点（¥22/120GB）、极连云（¥18/100GB）、光年梯（¥18/110GB）或快狸（¥15/50GB）。首次只买 1 个月，确认本地电信/联通/移动宽带晚高峰流畅后再续费。', links: ['/brands/edgenova/', '/brands/jilianyun/', '/brands/kuaili/'] },
+  { title: 'ChatGPT / Claude / Gemini 等 AI 工具怎么选？', focus: '美/日/新落地 + 固定节点', advice: '使用主流 AI 服务的两大关键：① 避开香港节点（多数平台限制香港 IP），优先固定美国、日本或新加坡节点；② 关闭自动测速轮询，避免会话中 IP 频繁跨国跳转触发账号风控。', links: ['/nodes/', '/brands/edgenova/', '/brands/lightyear/'] },
+  { title: 'Netflix / YouTube 4K / Disney+ 流媒体怎么选？', focus: '1x倍率 + 150GB–500GB 大流量', advice: '4K 视频每小时约消耗 7–15GB 流量，切忌使用 2x/3x 高倍率节点追剧。推荐优先选择极连云 200GB–500GB、光年梯 220GB–450GB 或速界 150GB–600GB 档位，流媒体解锁以实时节点状态为准。', links: ['/plans/', '/brands/jilianyun/', '/brands/speedworld/'] },
+  { title: '低预算（10–20元/月）怎么选？', focus: '月付 ¥15–¥18 或 ¥89–¥96 轻度年付', advice: '每月预算 15–20 元完全能用上正规付费订阅：月付可选快狸（¥15/50GB）、可信云（¥15/60GB IEPL）、极连云（¥18/100GB）与光年梯（¥18/110GB）；轻度年付可关注光年梯 ¥89/年与极连云/可信云 ¥96/年。', links: ['/cheap-airports/', '/annual-airports/'] },
+  { title: '晚高峰（20:00–23:30）远程办公与开发怎么选？', focus: '全线 IPLC / 双入口 IEPL + 备用订阅', advice: '晚高峰是检验线路质量的试金石。优先考虑全线 IPLC（边缘节点、极连云、光年梯）或双入口 IEPL（闪电鼠），并建议额外准备一个一次性不限时流量包作为断网兜底。', links: ['/stable-airports/', '/iplc-airports/'] },
+  { title: '多设备家庭共享与路由器代理怎么选？', focus: '不限同时在线设备数', advice: '如果你同时使用电脑、手机、平板、电视盒子或软路由，优先挑选明确不限设备并发数的品牌（边缘节点、极连云、光年梯、速界、快狸），避免频繁踢下线。', links: ['/brands/edgenova/', '/brands/speedworld/', '/brands/dalaoyun/'] },
+];
+---
+<BaseLayout
+  title="2027机场选购指南｜新手、AI工具、流媒体、低预算与多设备选型 | 2027机场推荐"
+  description="按真实使用场景拆解2027年机场推荐哪个比较好：覆盖新手入门、ChatGPT/Claude/Gemini AI工具、Netflix 4K流媒体、晚高峰办公与低预算避坑。"
+  canonicalPath="/guides/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '机场选购指南', url: '/guides/' },
+  ]}
+>
+  <section class="section">
+    <div class="wrap">
+      <nav class="breadcrumb"><a href="/">首页</a><span>/</span><span>机场选购指南</span></nav>
+      <span class="section-eyebrow">BUYING GUIDES BY USE CASE</span>
+      <h1 class="section-title">2027机场选购指南：不同预算与使用场景怎么选不踩坑？</h1>
+      <p class="section-lead">
+        没有适合所有人的唯一答案，只有匹配你预算、流量与网络环境的务实方案。以下按六大高频场景给出直接可执行的决策建议。
+      </p>
+
+      <div class="grid-2">
+        {scenarios.map((s) => (
+          <article class="card">
+            <span class="pill pill-amber" style="margin-bottom:10px;">核心抓手：{s.focus}</span>
+            <h2 style="margin:0 0 10px;font-family:var(--serif);font-size:1.26rem;color:var(--ink-primary);">{s.title}</h2>
+            <p style="margin:0 0 14px;font-size:0.94rem;">{s.advice}</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              {s.links.map((href) => (
+                <a href={href} class="btn btn-outline btn-sm">查看相关入口 →</a>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

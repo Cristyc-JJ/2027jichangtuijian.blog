@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="联系我们与内容纠错｜2027机场推荐"
+  description="如发现机场套餐价格变动、优惠码失效、入口域名更新或教程笔误，欢迎通过本页指引向2027机场推荐提交资料纠错。"
+  canonicalPath="/contact/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '联系与内容纠错', url: '/contact/' },
+  ]}
+>
+  <section class="section">
+    <div class="wrap">
+      <nav class="breadcrumb"><a href="/">首页</a><span>/</span><span>联系我们与内容纠错</span></nav>
+      <span class="section-eyebrow">CONTACT &amp; CORRECTIONS</span>
+      <h1 class="section-title">联系我们与资料纠错</h1>
+      <div class="card">
+        <p style="margin:0 0 12px;">
+          机场行业的套餐档位、优惠码有效期、落地地区与订阅域名均可能随服务商运营策略动态调整。如果您在浏览 <strong>2027机场推荐（2027jichangtuijian.blog）</strong> 时发现以下情况，欢迎向我们反馈：
+        </p>
+        <ul>
+          <li>某家品牌月付/年付价格或流量额度与官网实时页面不一致；</li>
+          <li>优惠码失效或新增了官方常驻折扣活动；</li>
+          <li>客户端新版本界面变化导致教程步骤需要同步更新；</li>
+          <li>页面链接失效或技术名词表述存在笔误。</li>
+        </ul>
+        <p style="margin:14px 0 0;">
+          纠错邮箱：<code>editor@2027jichangtuijian.blog</code>（请附具体页面 URL、涉及品牌名称及官网实时信息说明，我们将在复核后尽快更新并记入更新日志）。
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

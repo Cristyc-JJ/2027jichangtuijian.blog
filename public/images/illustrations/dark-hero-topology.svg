@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" fill="none" role="img" aria-label="2027机场推荐全球暗色网络节点与跨境专线拓扑">
+  <defs>
+    <radialGradient id="gGold" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(960 90) rotate(135) scale(420 260)">
+      <stop offset="0%" stop-color="#d9b45b" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0b1221" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gTeal" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 340) rotate(30) scale(460 280)">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0b1221" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arc1" x1="120" y1="300" x2="1060" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#d9b45b" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.75"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="440" fill="#0b1221"/>
+  <rect width="1200" height="440" fill="url(#gGold)"/>
+  <rect width="1200" height="440" fill="url(#gTeal)"/>
+  <!-- Subtle latitude / longitude grid -->
+  <g stroke="#94b3d6" stroke-opacity="0.08" stroke-width="1">
+    <path d="M0 88H1200M0 176H1200M0 264H1200M0 352H1200"/>
+    <path d="M150 0V440M300 0V440M450 0V440M600 0V440M750 0V440M900 0V440M1050 0V440"/>
+  </g>
+  <!-- Abstract continental dot clusters -->
+  <g fill="#94b3d6" fill-opacity="0.16">
+    <circle cx="190" cy="160" r="3"/><circle cx="215" cy="175" r="3"/><circle cx="240" cy="165" r="3"/><circle cx="265" cy="185" r="3"/>
+    <circle cx="520" cy="145" r="3"/><circle cx="548" cy="155" r="3"/><circle cx="575" cy="140" r="3"/><circle cx="605" cy="160" r="3"/>
+    <circle cx="780" cy="190" r="3"/><circle cx="810" cy="205" r="3"/><circle cx="840" cy="195" r="3"/><circle cx="870" cy="215" r="3"/>
+    <circle cx="960" cy="150" r="3"/><circle cx="990" cy="168" r="3"/><circle cx="1020" cy="155" r="3"/>
+  </g>
+  <!-- Cross-border backbone arcs -->
+  <path d="M140 290C340 160 560 110 810 198C930 240 1020 185 1090 125" stroke="url(#arc1)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M220 260C440 280 650 250 870 212" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 6"/>
+  <path d="M560 154C680 120 790 130 960 150" stroke="#d9b45b" stroke-opacity="0.5" stroke-width="1.5"/>
+  <!-- Key network hubs -->
+  <circle cx="220" cy="260" r="7" fill="#2dd4bf"/><circle cx="220" cy="260" r="15" stroke="#2dd4bf" stroke-opacity="0.35"/>
+  <circle cx="560" cy="154" r="6" fill="#38bdf8"/><circle cx="560" cy="154" r="13" stroke="#38bdf8" stroke-opacity="0.3"/>
+  <circle cx="810" cy="198" r="8" fill="#d9b45b"/><circle cx="810" cy="198" r="18" stroke="#d9b45b" stroke-opacity="0.38"/>
+  <circle cx="1020" cy="155" r="6" fill="#2dd4bf"/><circle cx="1020" cy="155" r="14" stroke="#2dd4bf" stroke-opacity="0.3"/>
+</svg>

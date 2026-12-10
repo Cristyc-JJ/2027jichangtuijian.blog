@@ -1,0 +1,26 @@
+---
+import RankingTopicPage from '../../components/RankingTopicPage.astro';
+import brands from '../../data/brands.json';
+---
+<RankingTopicPage
+  title="2027机场推荐排行榜｜12家机场品牌线路、套餐与协议综合整理 | 2027机场推荐"
+  description="2026–2027机场推荐排行榜完整收录边缘节点、极连云、光年梯等12家主流机场，从IPLC/IEPL/BGP线路架构、月付价格、1x倍率与协议兼容性全面对比。"
+  canonicalPath="/ranking/"
+  eyebrow="2027 综合推荐榜"
+  h1="2026–2027机场推荐排行榜：12家机场品牌综合对比名单"
+  lead="本页汇总 2027机场推荐完整收录的 12 家机场品牌。前三家（边缘节点、极连云、光年梯）为编辑重点推荐品牌，其余九家按线路、预算与场景特征依次收录，帮助你一站完成横向筛选。"
+  criteriaNote="前三名顺序为编辑固定重点推荐位次，结合 IPLC 专线架构、1x 倍率透明度与套餐完整度综合选出。"
+  selectedSlugs={brands.map((b) => b.slug)}
+  guidePoints={[
+    { title: '先看线路与倍率', desc: '全 IPLC/IEPL 专线配合全节点 1x 倍率，能让晚高峰稳定度与流量预算双双可控。' },
+    { title: '再核对真实月付成本', desc: '对比起步月付价与优惠码折后价，不要只看宣传低价而忽略高倍率扣流。' },
+    { title: '首次务必单月实测', desc: '不同城市电信/联通/移动宽带路由差异大，先买 1 个月验证本地晚高峰最稳妥。' },
+  ]}
+  relatedLinks={[
+    { href: '/plans/', label: '套餐每 GB 成本中心' },
+    { href: '/comparison/', label: '12 家横向参数对比' },
+    { href: '/stable-airports/', label: '稳定专线榜' },
+    { href: '/cheap-airports/', label: '便宜机场榜' },
+    { href: '/node-lines/', label: 'IPLC/IEPL/BGP 原理' },
+  ]}
+/>

@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandLogo from './BrandLogo.astro';
+import brands from '../data/brands.json';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  eyebrow: string;
+  h1: string;
+  lead: string;
+  criteriaNote: string;
+  selectedSlugs: string[];
+  guidePoints: { title: string; desc: string }[];
+  relatedLinks: { href: string; label: string }[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  eyebrow,
+  h1,
+  lead,
+  criteriaNote,
+  selectedSlugs,
+  guidePoints,
+  relatedLinks,
+} = Astro.props;
+
+const filteredBrands = selectedSlugs
+  .map((slug) => brands.find((b) => b.slug === slug))
+  .filter((b): b is (typeof brands)[number] => Boolean(b));
+
+function getVerdictMeta(rank: number) {
+  if (rank === 1) return { label: '重点推荐', cls: 'top' };
+  if (rank <= 3) return { label: '优先了解', cls: 'priority' };
+  if (rank <= 6) return { label: '可对比观察', cls: 'compare' };
+  return { label: '按需选择', cls: 'ondemand' };
+}
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: h1,
+  itemListElement: filteredBrands.map((b, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: `${b.name} (${b.englishName})`,
+    url: `https://2027jichangtuijian.blog/brands/${b.slug}/`,
+  })),
+};
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '机场排行榜', url: '/ranking/' },
+    { name: h1, url: canonicalPath },
+  ]}
+  schemas={[itemListSchema]}
+>
+  <section class="editorial-hero" style="padding:28px 0 34px;">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">中文首页</a>
+        <span>›</span>
+        <a href="/ranking/">机场排行榜</a>
+        <span>›</span>
+        <span>{eyebrow}</span>
+      </nav>
+      <div class="hero-badges">
+        <span class="hero-badge-pill gold">{eyebrow}</span>
+        <span class="hero-badge-pill teal">共收录 {filteredBrands.length} 家品牌档案</span>
+        <span class="hero-badge-pill">核对日期：2026-12-10</span>
+      </div>
+      <h1 class="editorial-h1" style="font-size:clamp(1.65rem,2.9vw,2.45rem);">{h1}</h1>
+      <p class="editorial-dek">{lead}</p>
+      <div class="hero-actions">
+        <a href="#brand-list" class="btn btn-amber">直达入选品牌报告（{filteredBrands.length}家）</a>
+        <a href="/plans/" class="btn btn-outline">打开套餐每 GB 对比</a>
+      </div>
+      <p style="font-size:0.82rem;color:var(--ink-muted);margin:0;">
+        透明说明：{criteriaNote} 本专题基于公开线路、套餐与协议资料梳理，不构成第三方实测性能排名。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div id="brand-list" style="display:grid;gap:18px;margin-bottom:38px;">
+        {filteredBrands.map((b) => {
+          const verdict = getVerdictMeta(b.rank);
+          return (
+            <article class={b.rank === 1 ? 'report-card is-lead' : 'report-card'}>
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:14px;">
+                <div style="display:flex;align-items:center;gap:14px;">
+                  <BrandLogo src={b.logo} alt={b.logoAlt} size={50} />
+                  <div>
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px;">
+                      <span class="report-id">档案 R-{String(b.rank).padStart(2, '0')}</span>
+                      <span class={`verdict-tag ${verdict.cls}`}>{verdict.label}</span>
+                      <span class="pill pill-teal">{b.lineArchitecture}</span>
+                    </div>
+                    <h2 style="margin:0;font-family:var(--serif);font-size:1.3rem;color:#ffffff;">
+                      <a href={`/brands/${b.slug}/`} style="color:inherit;">{b.name}（{b.englishName}）</a>
+                    </h2>
+                  </div>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                  <button type="button" class="coupon-btn" data-copy-code={b.couponCode}>
+                    优惠码：{b.couponCode}
+                  </button>
+                  <a href={`/brands/${b.slug}/`} class="btn btn-outline btn-sm">独立档案</a>
+                  {b.registerUrl ? (
+                    <a href={b.registerUrl} target="_blank" rel="noopener noreferrer" class={b.rank === 1 ? 'btn btn-amber btn-sm' : 'btn btn-primary btn-sm'}>
+                      前往官网 →
+                    </a>
+                  ) : (
+                    <span class="pill" style="padding:6px 10px;">官方入口核验中</span>
+                  )}
+                </div>
+              </div>
+
+              <p style="margin:0 0 12px;font-size:0.93rem;">{b.summary}</p>
+
+              <div class="spec-grid">
+                <div class="spec-cell"><span class="spec-label">线路架构</span><span class="spec-value">{b.lineArchitecture}</span></div>
+                <div class="spec-cell"><span class="spec-label">月付起步</span><span class="spec-value">{b.monthlyPriceLabel}</span></div>
+                <div class="spec-cell"><span class="spec-label">参考流量</span><span class="spec-value">{b.monthlyTrafficLabel}</span></div>
+                <div class="spec-cell"><span class="spec-label">流量倍率</span><span class="spec-value">{b.multiplier}</span></div>
+                <div class="spec-cell"><span class="spec-label">常见协议</span><span class="spec-value">{b.protocols.join(' / ')}</span></div>
+                <div class="spec-cell"><span class="spec-label">设备策略</span><span class="spec-value">{b.deviceLimit}</span></div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <div class="card" style="margin-bottom:26px;">
+        <span class="section-eyebrow">SELECTION CRITERIA</span>
+        <h2 class="section-title" style="font-size:1.48rem;">本专题筛选与核验要点</h2>
+        <div class="grid-3" style="margin-top:16px;">
+          {guidePoints.map((pt) => (
+            <div style="background:rgba(7,12,22,0.5);border:1px solid var(--border-subtle);border-radius:12px;padding:16px;">
+              <h3 style="margin:0 0 8px;font-size:1rem;color:var(--accent-gold-bright);">{pt.title}</h3>
+              <p style="margin:0;font-size:0.89rem;color:var(--ink-muted);">{pt.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 14px;font-size:1.15rem;color:#ffffff;">延伸专题与工具入口</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          {relatedLinks.map((link) => (
+            <a href={link.href} class="btn btn-outline btn-sm">{link.label}</a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

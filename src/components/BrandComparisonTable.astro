@@ -1,0 +1,157 @@
+---
+import brands from '../data/brands.json';
+import BrandLogo from './BrandLogo.astro';
+
+interface Props {
+  tableId?: string;
+}
+const { tableId = 'brand-matrix' } = Astro.props;
+
+const annualShortMap: Record<string, string> = {
+  edgenova: '官网实时查看',
+  jilianyun: '¥96/年起',
+  lightyear: '¥89/年起',
+  speedworld: '¥255/年起',
+  kuaili: '官网实时查看',
+  kosing: '¥96/年参考',
+};
+---
+<div class="brand-matrix-root" data-matrix-id={tableId}>
+  <div class="filter-bar">
+    <input
+      type="search"
+      class="filter-input"
+      data-role="search"
+      placeholder="筛选品牌名称、线路（IPLC/IEPL/BGP）、协议或优惠码…"
+      aria-label="筛选机场品牌"
+    />
+    <select class="filter-select" data-role="line" aria-label="按线路架构筛选">
+      <option value="all">全部线路架构（12家）</option>
+      <option value="IPLC">含 IPLC 专线</option>
+      <option value="IEPL">含 IEPL 专线</option>
+      <option value="BGP">含 BGP 中转</option>
+    </select>
+    <select class="filter-select" data-role="sort" aria-label="排序方式">
+      <option value="rank">默认归档位次</option>
+      <option value="price-asc">月付起步：由低到高</option>
+      <option value="price-desc">月付起步：由高到低</option>
+      <option value="traffic-desc">已公示月流量：由高到低</option>
+    </select>
+  </div>
+
+  <div class="table-shell">
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>排名</th>
+            <th>品牌</th>
+            <th>月付起步</th>
+            <th>月流量</th>
+            <th>年付参考</th>
+            <th>线路架构</th>
+            <th>流量倍率</th>
+            <th>常见协议</th>
+            <th>适用人群</th>
+            <th>官网 / 详情</th>
+          </tr>
+        </thead>
+        <tbody data-role="tbody">
+          {brands.map((b) => (
+            <tr
+              class={b.rank <= 3 ? 'is-featured' : ''}
+              data-name={`${b.name} ${b.englishName} ${b.lineArchitecture} ${b.protocols.join(' ')} ${b.couponCode} ${b.useCases.join(' ')}`.toLowerCase()}
+              data-line={b.lineType}
+              data-rank={b.rank}
+              data-price={b.monthlyPrice}
+              data-traffic={b.monthlyTrafficGb ?? 0}
+            >
+              <td>
+                <strong style={b.rank <= 3 ? 'color:var(--accent-gold-bright);' : 'color:var(--ink-muted);'}>
+                  R-{String(b.rank).padStart(2, '0')}
+                </strong>
+              </td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;min-width:146px;">
+                  <BrandLogo src={b.logo} alt={b.logoAlt} size={34} />
+                  <div>
+                    <a href={`/brands/${b.slug}/`} style="font-weight:800;color:var(--ink-primary);display:block;line-height:1.25;">
+                      {b.name}
+                    </a>
+                    <span style="font-size:0.75rem;color:var(--ink-muted);">{b.englishName}</span>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <strong style="color:var(--accent-gold-bright);white-space:nowrap;">{b.monthlyPriceLabel}</strong>
+                <div style="margin-top:4px;">
+                  <button type="button" class="coupon-btn" data-copy-code={b.couponCode} style="padding:2px 6px;font-size:0.73rem;">
+                    码:{b.couponCode}
+                  </button>
+                </div>
+              </td>
+              <td style="white-space:nowrap;">{b.monthlyTrafficLabel}</td>
+              <td style="white-space:nowrap;font-size:0.84rem;color:var(--ink-muted);">
+                {annualShortMap[b.slug] ?? '官网实时查看'}
+              </td>
+              <td><span class="pill pill-teal">{b.lineArchitecture}</span></td>
+              <td style="white-space:nowrap;font-size:0.84rem;">{b.multiplierValue ? `${b.multiplierValue}x 全节点` : '以官网为准'}</td>
+              <td style="font-size:0.82rem;white-space:nowrap;">{b.protocols.join(' / ')}</td>
+              <td style="font-size:0.82rem;min-width:150px;color:var(--ink-muted);">{b.useCases[0]}</td>
+              <td>
+                <div style="display:flex;gap:6px;white-space:nowrap;">
+                  <a href={`/brands/${b.slug}/`} class="btn btn-outline btn-sm">详情</a>
+                  {b.registerUrl ? (
+                    <a href={b.registerUrl} target="_blank" rel="noopener noreferrer" class={b.rank === 1 ? 'btn btn-amber btn-sm' : 'btn btn-primary btn-sm'}>
+                      官网
+                    </a>
+                  ) : (
+                    <span class="pill" style="font-size:0.74rem;padding:4px 8px;">入口待核验</span>
+                  )}
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p style="font-size:0.8rem;color:var(--ink-muted);margin:10px 0 0;">
+    提示：移动端可左右滑动查看完整 10 列参数；点击任意优惠码按钮即可一键复制。标注“官网实时查看”的字段以对应品牌结账面板为准，本站不作主观补填。
+  </p>
+</div>
+
+<script is:inline>
+  document.querySelectorAll('.brand-matrix-root').forEach((root) => {
+    const searchEl = root.querySelector('[data-role="search"]');
+    const lineEl = root.querySelector('[data-role="line"]');
+    const sortEl = root.querySelector('[data-role="sort"]');
+    const tbody = root.querySelector('[data-role="tbody"]');
+
+    function applyFilterAndSort() {
+      if (!tbody) return;
+      const q = (searchEl?.value || '').trim().toLowerCase();
+      const line = lineEl?.value || 'all';
+      const sort = sortEl?.value || 'rank';
+
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      rows.sort((a, b) => {
+        if (sort === 'price-asc') return Number(a.dataset.price) - Number(b.dataset.price);
+        if (sort === 'price-desc') return Number(b.dataset.price) - Number(a.dataset.price);
+        if (sort === 'traffic-desc') return Number(b.dataset.traffic) - Number(a.dataset.traffic);
+        return Number(a.dataset.rank) - Number(b.dataset.rank);
+      });
+
+      rows.forEach((row) => {
+        const matchQ = !q || (row.dataset.name || '').includes(q);
+        const matchLine = line === 'all' || (row.dataset.line || '').includes(line);
+        row.style.display = matchQ && matchLine ? '' : 'none';
+        tbody.appendChild(row);
+      });
+    }
+
+    searchEl?.addEventListener('input', applyFilterAndSort);
+    lineEl?.addEventListener('change', applyFilterAndSort);
+    sortEl?.addEventListener('change', applyFilterAndSort);
+  });
+</script>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" fill="none" role="img" aria-label="IPLC 国际专线物理架构示意图">
+  <rect width="640" height="320" rx="22" fill="#f7f9f7" stroke="#dbe5e2" stroke-width="1.5"/>
+  <text x="28" y="42" fill="#102430" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="800">IPLC 国际专线架构示意（Layer-1 物理点对点）</text>
+  <text x="28" y="64" fill="#5c707c" font-family="system-ui,sans-serif" font-size="12">国内运营商入口接入 → 物理专线直通境外机房 → 落地服务器访问目标服务</text>
+  <path d="M168 175H472" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+  <rect x="242" y="136" width="156" height="78" rx="16" fill="#102430"/>
+  <text x="320" y="168" text-anchor="middle" fill="#f6c453" font-family="system-ui,sans-serif" font-size="14" font-weight="800">IPLC 物理专线隧道</text>
+  <text x="320" y="191" text-anchor="middle" fill="#cde0e6" font-family="system-ui,sans-serif" font-size="11">不经公网国际拥堵出口</text>
+  <rect x="34" y="136" width="144" height="78" rx="16" fill="#ffffff" stroke="#dbe5e2"/>
+  <text x="106" y="168" text-anchor="middle" fill="#102430" font-family="system-ui,sans-serif" font-size="13" font-weight="700">国内用户 &amp; 入口</text>
+  <text x="106" y="191" text-anchor="middle" fill="#5c707c" font-family="system-ui,sans-serif" font-size="11">电信 / 联通 / 移动</text>
+  <rect x="462" y="136" width="144" height="78" rx="16" fill="#fdf8ee" stroke="#e9cfa0"/>
+  <text x="534" y="168" text-anchor="middle" fill="#102430" font-family="system-ui,sans-serif" font-size="13" font-weight="700">境外落地节点</text>
+  <text x="534" y="191" text-anchor="middle" fill="#7c5618" font-family="system-ui,sans-serif" font-size="11">港 / 日 / 新 / 美等</text>
+  <rect x="34" y="248" width="572" height="42" rx="10" fill="#eef4f2"/>
+  <text x="52" y="274" fill="#0f766e" font-family="system-ui,sans-serif" font-size="12" font-weight="700">核心特征：端到端物理通道 · 晚高峰丢包率低 · 带宽成本较高，常用于主力高端机场</text>
+</svg>

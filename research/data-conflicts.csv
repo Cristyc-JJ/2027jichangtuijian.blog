@@ -1,0 +1,14 @@
+brand_slug,brand_name,field,source_a_value,source_b_value,user_prompt_value,resolution_status,public_display_policy,notes
+edgenova,边缘节点,annual_plan_price,¥89/年（流量以官网为准，来源 fanqiangjichang.cc）,¥98/年（45GB/月，来源 jichangssr.vip）,存在¥89与¥98两种记录,待用户核验确认,公开页仅展示一致确认的月付¥22/120GB，年付档位提供官网实时查看入口,不得擅自用单一数字覆盖另一记录
+edgenova,边缘节点,onetime_traffic_pack,¥168 / 200GB 不限时（来源 fanqiangjichang.cc）,¥100 / 100GB 永久不限时（来源 jichangssr.vip）,一次性套餐存在不同版本记录,待用户核验确认,公开页标注支持一次性不限时方案并引导至官网查看当前档位,避免展示过时或冲突价格
+jilianyun,极连云,english_name,JiLianYun（来源 fanqiangjichang.cc）,JilianCloud（来源 jichangssr.vip）,JiLianYun,已按指令统一,公开页统一使用 JiLianYun,保留 alias 记录于内部审计
+kosing,可信云,english_name,Kosing Cloud（来源 fanqiangjichang.cc）,Kosing（来源 jichangssr.vip）,Kosing Cloud,已按指令统一,公开页统一使用 Kosing Cloud,保留 alias 记录于内部审计
+speedworld,速界,monthly_starting_price,¥25/月（150GB，促销记录¥15/月起，来源 fanqiangjichang.cc）,¥25/月（150GB，来源 jichangssr.vip）,参考月付¥25起（150GB/月）,已按标准档展示,公开页主标¥25/月（150GB/月），优惠码 sujie888 折后以结算为准,不将历史促销¥15写成常规标价
+huanqiuti,环球梯,coupon_code_case,HQ66（来源 fanqiangjichang.cc）,HQ66 / hq66（来源 jichangssr.vip）,HQ66,已按指令统一,公开页统一展示 HQ66,建议用户按官网大小写要求输入
+liulianyun,榴莲云,register_url_protocol,http://853vip01.liulianyunaff.com/#/?code=cFwn3C3v,http://853vip01.liulianyunaff.com/#/?code=cFwn3C3v,http://853vip01.liulianyunaff.com/#/?code=cFwn3C3v,已验证HTTPS返回200（保留原始HTTP入口）,严格保留用户提供的原始HTTP注册入口，并附独立密码安全提示,严禁擅自修改用户提供的原始入口链接
+yunjiexian,云界线,traffic_and_multiplier,未固定公示（以官网为准）,未固定公示（以官网为准）,未提供,待官网实时核验,公开页标注“官网查看实时流量与倍率”,严禁为填满表格编造流量或倍率
+dalaoyun,大佬云,traffic_and_latency_claim,未固定公示（以官网为准）,第三方引用28ms/99.9%（注明待实测）,未提供,待官网实时核验,公开页不采信未独立验证的28ms数据，流量与倍率引导至官网查看,遵循不伪造测速原则
+huanqiuti,环球梯,traffic_and_multiplier,未固定公示（以官网为准）,未固定公示（以官网为准）,未提供,待官网实时核验,公开页标注“官网查看实时流量与倍率”,严禁编造数据
+shandianshu,闪电鼠,traffic_and_multiplier,未固定公示（以官网为准）,未固定公示（以官网为准）,未提供,待官网实时核验,公开页标注“官网查看实时流量与倍率”,严禁编造数据
+liulianyun,榴莲云,traffic_and_multiplier,未固定公示（以官网为准）,未固定公示（以官网为准）,未提供,待官网实时核验,公开页标注“官网查看实时流量与倍率”,严禁编造数据
+shenxing,神行加速,traffic_and_multiplier,未固定公示（以官网为准）,未固定公示（以官网为准）,未提供,待官网实时核验,公开页标注“官网查看实时流量与倍率”,严禁编造数据

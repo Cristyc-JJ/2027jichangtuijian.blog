@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" fill="none" role="img" aria-label="IPLC、IEPL、BGP与CN2 GIA四层跨境专线暗色架构图">
+  <rect width="920" height="340" rx="18" fill="#0d1729" stroke="#233654" stroke-width="1.5"/>
+  <text x="28" y="42" fill="#f1f5f9" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="800">跨境机场线路底层结构对照（IPLC / IEPL / BGP / CN2 GIA）</text>
+  <text x="28" y="65" fill="#94a8c0" font-size="12.5">国内宽带接入 → 入口机房汇聚 → 跨境传输段落 → 境外落地机房访问目标服务</text>
+
+  <!-- Track 1: IPLC -->
+  <rect x="28" y="92" width="864" height="52" rx="12" fill="#132138" stroke="#d9b45b" stroke-opacity="0.45"/>
+  <rect x="40" y="103" width="124" height="30" rx="8" fill="#d9b45b"/>
+  <text x="102" y="123" text-anchor="middle" fill="#09111f" font-size="12.5" font-weight="800">IPLC 物理专线</text>
+  <text x="184" y="123" fill="#e2ecf7" font-size="12.5">Layer-1 点对点内网物理电路 → 绕开公网国际拥堵出口 → 抖动极低、带宽成本高</text>
+  <text x="872" y="123" text-anchor="end" fill="#e8c97a" font-size="12" font-weight="700">主力旗舰</text>
+
+  <!-- Track 2: IEPL -->
+  <rect x="28" y="156" width="864" height="52" rx="12" fill="#132138" stroke="#2dd4bf" stroke-opacity="0.4"/>
+  <rect x="40" y="167" width="124" height="30" rx="8" fill="#14b8a6"/>
+  <text x="102" y="187" text-anchor="middle" fill="#06141a" font-size="12.5" font-weight="800">IEPL 以太专线</text>
+  <text x="184" y="187" fill="#e2ecf7" font-size="12.5">Layer-2 企业以太网内网过境 → 多入口弹性扩容与容灾 → 稳定与性价比均衡</text>
+  <text x="872" y="187" text-anchor="end" fill="#5eead4" font-size="12" font-weight="700">主流优选</text>
+
+  <!-- Track 3: BGP -->
+  <rect x="28" y="220" width="864" height="52" rx="12" fill="#132138" stroke="#38bdf8" stroke-opacity="0.35"/>
+  <rect x="40" y="231" width="124" height="30" rx="8" fill="#0284c7"/>
+  <text x="102" y="251" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="800">BGP 三网中转</text>
+  <text x="184" y="251" fill="#e2ecf7" font-size="12.5">Layer-3 多线动态选路汇聚电信/联通/移动 → 后端可接公网出口或专线备份</text>
+  <text x="872" y="251" text-anchor="end" fill="#7dd3fc" font-size="12" font-weight="700">三网兼容</text>
+
+  <!-- Footer legend -->
+  <text x="28" y="308" fill="#94a8c0" font-size="12">注：CN2 GIA（AS4809）属于中国电信精品三层公网国际出口，晚高峰优于普通 163 骨干网，但跨运营商表现通常不如本地多线 BGP + IPLC/IEPL。</text>
+</svg>

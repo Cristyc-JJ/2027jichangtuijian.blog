@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" fill="none" role="img" aria-label="2027机场推荐全球网络节点与跨境专线拓扑插画">
+  <defs>
+    <linearGradient id="hBg" x1="0" y1="0" x2="640" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="55%" stop-color="#f7f9f7"/>
+      <stop offset="100%" stop-color="#fdf4e3"/>
+    </linearGradient>
+    <linearGradient id="hLineTeal" x1="120" y1="250" x2="510" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="hLineAmber" x1="120" y1="250" x2="480" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c67d1b"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#102430" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="640" height="460" rx="28" fill="url(#hBg)" stroke="#dbe5e2" stroke-width="1.5"/>
+  <!-- Soft ambient orbital rings -->
+  <circle cx="330" cy="230" r="170" stroke="#0f766e" stroke-opacity="0.12" stroke-width="1.2" stroke-dasharray="6 8"/>
+  <circle cx="330" cy="230" r="118" stroke="#0284c7" stroke-opacity="0.14" stroke-width="1.2"/>
+  <circle cx="330" cy="230" r="68" fill="#0f766e" fill-opacity="0.05"/>
+
+  <!-- Subtle world grid arcs -->
+  <path d="M56 320C150 260 260 220 340 225C430 230 510 185 588 128" stroke="url(#hLineTeal)" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M138 242C225 148 345 108 492 128" stroke="#0284c7" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>
+  <path d="M138 242C240 288 355 326 484 316" stroke="url(#hLineAmber)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M332 224L452 178" stroke="#0f766e" stroke-width="1.8" stroke-opacity="0.65"/>
+  <path d="M332 224L468 258" stroke="#0284c7" stroke-width="1.8" stroke-opacity="0.65"/>
+
+  <!-- Domestic Entry Hub Card -->
+  <g filter="url(#softShadow)">
+    <rect x="44" y="198" width="144" height="86" rx="16" fill="#ffffff" stroke="#dbe5e2" stroke-width="1.2"/>
+    <circle cx="68" cy="222" r="7" fill="#0f766e"/>
+    <text x="84" y="226" fill="#102430" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700">国内多线入口</text>
+    <text x="60" y="248" fill="#5c707c" font-family="system-ui,sans-serif" font-size="11">BGP 三网接入 · 入口容灾</text>
+    <rect x="60" y="258" width="108" height="14" rx="7" fill="#eef4f2"/>
+    <rect x="60" y="258" width="76" height="14" rx="7" fill="#0f766e" fill-opacity="0.22"/>
+  </g>
+
+  <!-- Central Dedicated Line Core -->
+  <g filter="url(#softShadow)">
+    <rect x="256" y="182" width="152" height="86" rx="18" fill="#102430"/>
+    <circle cx="278" cy="208" r="6" fill="#f6c453"/>
+    <text x="292" y="212" fill="#ffffff" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700">IPLC / IEPL 专线</text>
+    <text x="272" y="233" fill="#a7c4cf" font-family="system-ui,sans-serif" font-size="11">点对点内网跨境传输</text>
+    <text x="272" y="252" fill="#f6c453" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700">1x 倍率 · 晚高峰低抖动</text>
+  </g>
+
+  <!-- Destination Node Pills -->
+  <g filter="url(#softShadow)">
+    <rect x="446" y="88" width="148" height="58" rx="14" fill="#ffffff" stroke="#dbe5e2"/>
+    <circle cx="468" cy="117" r="6" fill="#0284c7"/>
+    <text x="484" y="113" fill="#102430" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700">香港 · 日本节点</text>
+    <text x="484" y="131" fill="#5c707c" font-family="system-ui,sans-serif" font-size="10.5">亚太低延迟办公 / 流媒体</text>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <rect x="456" y="196" width="144" height="58" rx="14" fill="#ffffff" stroke="#dbe5e2"/>
+    <circle cx="478" cy="225" r="6" fill="#0f766e"/>
+    <text x="494" y="221" fill="#102430" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700">新加坡 · 台湾</text>
+    <text x="494" y="239" fill="#5c707c" font-family="system-ui,sans-serif" font-size="10.5">亚太均衡骨干落地</text>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <rect x="438" y="294" width="156" height="58" rx="14" fill="#fdf8ee" stroke="#e9cfa0"/>
+    <circle cx="460" cy="323" r="6" fill="#c67d1b"/>
+    <text x="476" y="319" fill="#102430" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700">美国 · 欧洲节点</text>
+    <text x="476" y="337" fill="#7c5618" font-family="system-ui,sans-serif" font-size="10.5">AI 工具 / 跨境业务常用</text>
+  </g>
+
+  <!-- Bottom Protocol & Client Strip -->
+  <rect x="44" y="388" width="552" height="44" rx="12" fill="#ffffff" fill-opacity="0.88" stroke="#dbe5e2"/>
+  <text x="64" y="415" fill="#102430" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700">主流协议与客户端：</text>
+  <text x="190" y="415" fill="#0f766e" font-family="system-ui,sans-serif" font-size="11.5" font-weight="600">VLESS · REALITY · Hysteria 2 · Trojan · SS</text>
+  <text x="438" y="415" fill="#5c707c" font-family="system-ui,sans-serif" font-size="11">Clash / Shadowrocket / sing-box</text>
+
+  <!-- Pulse accents -->
+  <circle cx="188" cy="241" r="5" fill="#0f766e"/>
+  <circle cx="408" cy="225" r="5" fill="#f6c453"/>
+</svg>

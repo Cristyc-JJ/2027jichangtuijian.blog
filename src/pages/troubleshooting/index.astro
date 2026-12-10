@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import faqs from '../../data/faqs.json';
+
+const troubleFaqs = faqs.filter((f) => f.category === '故障排查');
+---
+<BaseLayout
+  title="机场故障排查指南｜连接失败、节点高延迟、DNS泄漏与订阅更新报错 | 2027机场推荐"
+  description="系统排查机场节点测速超时、订阅更新失败、DNS泄漏导致的网页慢、系统代理残留与晚高峰卡顿问题，提供可按步骤执行的诊断清单。"
+  canonicalPath="/troubleshooting/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '故障排查指南', url: '/troubleshooting/' },
+  ]}
+>
+  <section class="section">
+    <div class="wrap">
+      <nav class="breadcrumb"><a href="/">首页</a><span>/</span><span>故障排查与诊断</span></nav>
+      <span class="section-eyebrow">DIAGNOSTICS &amp; TROUBLESHOOTING</span>
+      <h1 class="section-title">机场连接失败、节点延迟高与订阅更新报错排查手册</h1>
+      <p class="section-lead">
+        遇到“连上了但打不开网页”“所有节点全红 Timeout”或“更新订阅失败”，90% 的情况并非机场跑路，而是本地时间偏移、浏览器安全 DNS 冲突、系统代理残留或旧域名未更新。
+      </p>
+
+      <div class="grid-2" style="margin-bottom:32px;">
+        <article class="card">
+          <span class="pill pill-amber" style="margin-bottom:8px;">场景 01 · 全节点超时</span>
+          <h2 style="margin:0 0 10px;font-size:1.2rem;color:var(--ink-primary);">节点测速全红 / Timeout</h2>
+          <ol style="margin:0;padding-left:1.25rem;font-size:0.93rem;">
+            <li>先核对电脑或手机系统时间是否开启“自动设置时间”（误差超过 60 秒常导致握手失败）。</li>
+            <li>登录机场官网核查套餐是否到期或流量已耗尽。</li>
+            <li>关闭当前代理后重新点击“更新订阅”，同步最新的入口 IP 或域名。</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <span class="pill pill-sky" style="margin-bottom:8px;">场景 02 · 首字节极慢</span>
+          <h2 style="margin:0 0 10px;font-size:1.2rem;color:var(--ink-primary);">网页转圈很久 / DNS 污染与泄漏</h2>
+          <ol style="margin:0;padding-left:1.25rem;font-size:0.93rem;">
+            <li>在 Clash Verge Rev / Mihomo 中保持 `fake-ip` 模式与纯净 DoH 上游配置。</li>
+            <li>在 Chrome / Edge 设置中关闭“使用安全 DNS”，防止浏览器绕开客户端分流规则。</li>
+            <li>若本地宽带分配了 IPv6，在客户端关闭 IPv6 或确保 IPv6 同样受 TUN 接管。</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <span class="pill pill-teal" style="margin-bottom:8px;">场景 03 · 订阅拉取失败</span>
+          <h2 style="margin:0 0 10px;font-size:1.2rem;color:var(--ink-primary);">更新订阅报错 / YAML 解析失败</h2>
+          <ol style="margin:0;padding-left:1.25rem;font-size:0.93rem;">
+            <li>先关闭系统代理与 TUN，用本地直连更新一次订阅；若直连被阻断，切手机热点或借备用节点勾选“通过代理更新”。</li>
+            <li>确认你使用的是新版 Clash Verge Rev（Mihomo 内核），老版 Clash 无法解析 VLESS/Hysteria 2。</li>
+            <li>检查机场是否发布了新订阅域名，并重新复制链接。</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <span class="pill pill-amber" style="margin-bottom:8px;">场景 04 · 退出后断网</span>
+          <h2 style="margin:0 0 10px;font-size:1.2rem;color:var(--ink-primary);">关闭客户端后国内网页也打不开</h2>
+          <ol style="margin:0;padding-left:1.25rem;font-size:0.93rem;">
+            <li>Windows 打开“设置 → 网络和 Internet → 代理”，关闭残留的 `127.0.0.1` 手动代理开关。</li>
+            <li>macOS 打开“系统设置 → 网络 → 当前网络 → 代理”，关闭残留的 HTTP/HTTPS/SOCKS 代理。</li>
+            <li>养成先关闭软件内“系统代理 / TUN”再退出程序的习惯。</li>
+          </ol>
+        </article>
+      </div>
+
+      <h2 class="section-title" style="font-size:1.5rem;">故障排查高频问答</h2>
+      <FaqAccordion items={troubleFaqs} />
+    </div>
+  </section>
+</BaseLayout>
