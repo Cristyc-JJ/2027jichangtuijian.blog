@@ -69,11 +69,12 @@ for (const file of htmlFiles) {
   }
 }
 
-const sm0 = fs.readFileSync(path.join(dist, 'sitemap-0.xml'), 'utf8');
-const smUrls = [...sm0.matchAll(/<loc>https:\/\/2027jichangtuijian\.blog([^<]+)<\/loc>/g)].map(
+const smXml = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
+const smUrls = [...smXml.matchAll(/<loc>https:\/\/2027jichangtuijian\.blog([^<]+)<\/loc>/g)].map(
   (m) => m[1]
 );
 const smMissing = smUrls.filter((u) => !fs.existsSync(path.join(dist, u, 'index.html')));
+const smUnique = new Set(smUrls).size;
 
 console.log('HTML pages checked:', htmlFiles.length);
 console.log('Unique titles:', titles.size, '| Unique descs:', descs.size);
