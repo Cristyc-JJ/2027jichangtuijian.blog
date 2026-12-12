@@ -1,7 +1,7 @@
 const urls = [
   { slug: 'edgenova', name: '边缘节点', url: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9', expectedCode: 'WWiIvxL9' },
   { slug: 'jilianyun', name: '极连云', url: 'https://vipmjj01.jlyvipaff.com/#/?code=Uc4Y2yl5', expectedCode: 'Uc4Y2yl5' },
-  { slug: 'lightyear', name: '光年梯', url: 'https://Rumors.gntaff.com/#/?code=5bgItxnH', expectedCode: '5bgItxnH' },
+  { slug: 'lightyear', name: '光年梯', url: 'https://gnt001.gntvipaff.cc/#/?code==5bgItxnH', expectedCode: '5bgItxnH' },
   { slug: 'speedworld', name: '速界', url: 'https://wudaogang.speedworldaff.com/#/register?code=HOJbbjuY', expectedCode: 'HOJbbjuY' },
   { slug: 'kuaili', name: '快狸', url: 'https://yj2081.kuailiaff.com/#/register?code=531W9eSU', expectedCode: '531W9eSU' },
   { slug: 'kosing', name: '可信云', url: 'https://shadow_vps.kosingaff.com/#/register?code=R2ekQaIx', expectedCode: 'R2ekQaIx' },

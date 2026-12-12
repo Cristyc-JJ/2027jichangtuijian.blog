@@ -7,7 +7,7 @@
 |---|---|---|---|---|---|---|---|
 | 01 | 边缘节点 EdgeNova | `https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9` | 200 | 否 | edgenova 线路检测 | ✅ 完整保留 (`WWiIvxL9`) | 正常上线 |
 | 02 | 极连云 JiLianYun | `https://vipmjj01.jlyvipaff.com/#/?code=Uc4Y2yl5` | 200 | 否 | 线路检测 | ✅ 完整保留 (`Uc4Y2yl5`) | 正常上线 |
-| 03 | 光年梯 Lightyear | `https://Rumors.gntaff.com/#/?code=5bgItxnH` | 200 | 否 | 线路检测 | ✅ 完整保留 (`5bgItxnH`) | 正常上线 |
+| 03 | 光年梯 Lightyear | `https://gnt001.gntvipaff.cc/#/?code==5bgItxnH` | 200 | 否 | 线路检测 | ✅ 按用户指定链接更新 | 正常上线 |
 | 04 | 速界 SpeedWorld | `https://wudaogang.speedworldaff.com/#/register?code=HOJbbjuY` | 200 | 否 | 速界 线路检测 | ✅ 完整保留 (`HOJbbjuY`) | 正常上线 |
 | 05 | 快狸 KuaiLi | `https://yj2081.kuailiaff.com/#/register?code=531W9eSU` | 200 | 否 | 快狸 线路检测 | ✅ 完整保留 (`531W9eSU`) | 正常上线 |
 | 06 | 可信云 Kosing Cloud | `https://shadow_vps.kosingaff.com/#/register?code=R2ekQaIx` | 200 | 否 | 可信云 线路检测 | ✅ 完整保留 (`R2ekQaIx`) | 正常上线 |
