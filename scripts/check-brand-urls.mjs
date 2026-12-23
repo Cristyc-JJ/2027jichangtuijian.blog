@@ -1,5 +1,7 @@
 const urls = [
-  { slug: 'edgenova', name: '边缘节点', url: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9', expectedCode: 'WWiIvxL9' },
+  { slug: 'edgenova', name: '边缘节点 (线路1)', url: 'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9', expectedCode: 'WWiIvxL9' },
+  { slug: 'edgenova-2', name: '边缘节点 (线路2)', url: 'https://vip03.edgenovaaff.cc/#/register?code=WWiIvxL9', expectedCode: 'WWiIvxL9' },
+  { slug: 'edgenova-3', name: '边缘节点 (线路3)', url: 'https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9', expectedCode: 'WWiIvxL9' },
   { slug: 'jilianyun', name: '极连云', url: 'https://vipmjj01.jlyvipaff.com/#/?code=Uc4Y2yl5', expectedCode: 'Uc4Y2yl5' },
   { slug: 'lightyear', name: '光年梯', url: 'https://gnt001.gntvipaff.cc/#/?code==5bgItxnH', expectedCode: '5bgItxnH' },
   { slug: 'speedworld', name: '速界', url: 'https://wudaogang.speedworldaff.com/#/register?code=HOJbbjuY', expectedCode: 'HOJbbjuY' },

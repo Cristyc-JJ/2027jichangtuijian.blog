@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /pagefind/
+Disallow: /go/
 
 Sitemap: https://2027jichangtuijian.blog/sitemap.xml

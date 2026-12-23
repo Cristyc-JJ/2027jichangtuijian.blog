@@ -5,7 +5,7 @@
 
 | 序号 | 品牌 | 原始入口 URL | HTTP 状态 | 是否跳转 | 目标页标题 | `code` 参数保留 | 处理结论 |
 |---|---|---|---|---|---|---|---|
-| 01 | 边缘节点 EdgeNova | `https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9` | 200 | 否 | edgenova 线路检测 | ✅ 完整保留 (`WWiIvxL9`) | 正常上线 |
+| 01 | 边缘节点 EdgeNova | `/go/edgenova/`（随机跳转：`https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9`、`https://vip03.edgenovaaff.cc/#/register?code=WWiIvxL9`、`https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9`） | 200 | 随机JS跳转 | edgenova 线路检测 | ✅ 完整保留 (`WWiIvxL9`) | 按用户指定更新为三地址随机跳转 |
 | 02 | 极连云 JiLianYun | `https://vipmjj01.jlyvipaff.com/#/?code=Uc4Y2yl5` | 200 | 否 | 线路检测 | ✅ 完整保留 (`Uc4Y2yl5`) | 正常上线 |
 | 03 | 光年梯 Lightyear | `https://gnt001.gntvipaff.cc/#/?code==5bgItxnH` | 200 | 否 | 线路检测 | ✅ 按用户指定链接更新 | 正常上线 |
 | 04 | 速界 SpeedWorld | `https://wudaogang.speedworldaff.com/#/register?code=HOJbbjuY` | 200 | 否 | 速界 线路检测 | ✅ 完整保留 (`HOJbbjuY`) | 正常上线 |

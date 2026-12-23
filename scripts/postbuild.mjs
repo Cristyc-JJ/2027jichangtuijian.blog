@@ -11,7 +11,7 @@ function walkHtml(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const fullPath = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      if (entry.name === 'pagefind' || entry.name === '_astro') continue;
+      if (entry.name === 'pagefind' || entry.name === '_astro' || entry.name === 'go') continue;
       out.push(...walkHtml(fullPath));
     } else if (entry.name === 'index.html') {
       out.push(fullPath);
